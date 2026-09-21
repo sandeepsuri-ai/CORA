@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "models": [
+    {
+      "model_id": "mock-small",
+      "provider": "mock",
+      "tier": "small",
+      "supported_task_types": ["classification", "extraction", "summarization", "rewriting", "complex_reasoning", "grammar_classification", "ad_quality", "policy_ad_review"],
+      "context_window": 8000,
+      "structured_output": true,
+      "tool_use": false,
+      "input_price_per_million": 0.15,
+      "output_price_per_million": 0.60,
+      "historical_success_rate": 0.74,
+      "average_latency_ms": 120,
+      "max_output_tokens": 2048,
+      "supports_reasoning_effort": false,
+      "supports_prompt_cache": false,
+      "healthy": true
+    },
+    {
+      "model_id": "mock-medium",
+      "provider": "mock",
+      "tier": "medium",
+      "supported_task_types": ["classification", "extraction", "summarization", "rewriting", "complex_reasoning", "grammar_classification", "ad_quality", "policy_ad_review"],
+      "context_window": 32000,
+      "structured_output": true,
+      "tool_use": true,
+      "input_price_per_million": 0.40,
+      "output_price_per_million": 1.60,
+      "historical_success_rate": 0.90,
+      "average_latency_ms": 280,
+      "max_output_tokens": 4096,
+      "supports_reasoning_effort": true,
+      "supports_prompt_cache": true,
+      "healthy": true
+    },
+    {
+      "model_id": "mock-large",
+      "provider": "mock",
+      "tier": "large",
+      "supported_task_types": ["classification", "extraction", "summarization", "rewriting", "complex_reasoning", "grammar_classification", "ad_quality", "policy_ad_review"],
+      "context_window": 128000,
+      "structured_output": true,
+      "tool_use": true,
+      "input_price_per_million": 2.00,
+      "output_price_per_million": 8.00,
+      "historical_success_rate": 0.98,
+      "average_latency_ms": 650,
+      "max_output_tokens": 8192,
+      "supports_reasoning_effort": true,
+      "supports_prompt_cache": true,
+      "healthy": true
+    }
+  ]
+}

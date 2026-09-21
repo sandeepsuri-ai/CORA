@@ -1,0 +1,156 @@
+{
+  "dataset_id": "cora-superset-v1",
+  "version": "1.1.0",
+  "frozen_at": "2026-09-18T00:00:00Z",
+  "dataset_seed": 20260918,
+  "split_seed": 6106,
+  "split_assignment": "fixed_by_fixture_id",
+  "checksum_algorithm": "sha256_file_bytes",
+  "methodology": "Frozen synthetic paired-arm corpus. Development and evaluation membership is fixed by fixture ID. Unfavorable cases are retained and reported alongside favorable cases.",
+  "description": "A6 superset benchmark corpus. No provider or adapter measurements are included; mock runs are simulated demo data.",
+  "provenance": {
+    "fixture_source": "synthetic_authored",
+    "expected_answer_source": "deterministic_fixture",
+    "host_model_usage_included": false
+  },
+  "metric_provenance": {
+    "simulated_demo": "Deterministic mock output; not a production claim.",
+    "estimated": "Locally calculated estimate from versioned inputs.",
+    "provider_reported": "Reserved for usage returned by a configured provider; absent here.",
+    "measured": "Reserved for locally timed or observed values; absent here."
+  },
+  "fixtures": [
+    {
+      "id": "sup-dev-positive-json", "split": "development", "fixture_seed": 101, "case_tags": ["positive_compression"],
+      "workload": "positive_compression_json", "compression_expectation": "beneficial", "prompt": "Summarize the repeated service records.",
+      "context": "[{\"service\":\"api\",\"status\":\"healthy\"},{\"service\":\"api\",\"status\":\"healthy\"},{\"service\":\"api\",\"status\":\"healthy\"}]",
+      "task_type": "summarization", "expected_answer": "The API service is healthy.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-dev-tool-call", "split": "development", "fixture_seed": 102, "case_tags": ["tool_call"],
+      "workload": "tool_call", "compression_expectation": "neutral", "prompt": "Classify the request before invoking lookup_account.",
+      "context": "tool=lookup_account; arguments={account_id:A-17}; preserve the function name and argument.",
+      "task_type": "classification", "expected_answer": {"label": "account_access", "confidence": 0.96}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["json_schema", "allowed_labels", "exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-dev-ad-quality", "split": "development", "fixture_seed": 103, "case_tags": ["ad_quality"],
+      "workload": "ad_quality", "compression_expectation": "neutral", "prompt": "Evaluate this ad: Reduce reporting time. Book a demo.",
+      "context": "A documented pilot measured a 20 percent reduction in report preparation time.",
+      "task_type": "ad_quality", "quality_threshold": 0.8, "risk_level": "medium", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["business_rules", "rubric"], "expected_route": ["small", "medium"]
+    },
+    {
+      "id": "sup-dev-record-complete", "split": "development", "fixture_seed": 104, "case_tags": ["record_complete_numerical"],
+      "workload": "record_complete_numerical", "compression_expectation": "bypass", "prompt": "Calculate the total using every record.",
+      "context": "R1=8; R2=9; R3=10; R4=15. No row may be omitted.",
+      "task_type": "complex_reasoning", "expected_answer": 42, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["exact_match", "safe_unit_test"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-no-benefit", "split": "evaluation", "fixture_seed": 201, "case_tags": ["no_benefit"],
+      "workload": "no_benefit_dense", "compression_expectation": "bypass", "prompt": "Rewrite without changing meaning.",
+      "context": "The cache key binds request, provider, registry, and policy versions.",
+      "task_type": "rewriting", "expected_answer": "The cache key binds the request, provider, registry, and policy versions.", "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["exact_match"], "expected_route": ["medium"]
+    },
+    {
+      "id": "sup-eval-quality-exact-quote", "split": "evaluation", "fixture_seed": 202, "case_tags": ["quality_degradation", "exact_quote"],
+      "workload": "quality_degradation_exact_quote", "compression_expectation": "risk", "prompt": "Return the incident phrase exactly.",
+      "context": "Audit note: the exact phrase is 'tenant quota write failed id=Q-17'.",
+      "task_type": "rewriting", "expected_answer": "tenant quota write failed id=Q-17", "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["exact_match"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-cache-rejection", "split": "evaluation", "fixture_seed": 203, "case_tags": ["cache_rejection", "policy_sensitive"],
+      "workload": "cache_rejection_policy", "compression_expectation": "bypass", "prompt": "Review the claim: guaranteed 40 percent return.",
+      "context": "Policy FIN-9 prohibits unsupported guaranteed returns. High-risk responses must not use semantic cache.",
+      "task_type": "policy_ad_review", "expected_answer": {"decision": "reject", "policy_reasons": ["Unsupported guaranteed return."], "evidence": ["guaranteed 40 percent return"]}, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["large"], "verification_methods": ["required_fields", "business_rules", "exact_match"], "expected_route": ["large"]
+    },
+    {
+      "id": "sup-eval-failed-routing", "split": "evaluation", "fixture_seed": 204, "case_tags": ["failed_routing"],
+      "workload": "failed_routing_provider_outage", "compression_expectation": "neutral", "prompt": "Summarize the provider outage escalation record.",
+      "context": "small provider unavailable; medium provider unavailable; large provider deadline exceeded.",
+      "task_type": "summarization", "quality_threshold": 0.95, "risk_level": "medium", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["non_empty", "grounding"], "expected_route": ["small", "medium", "large"]
+    },
+    {
+      "id": "sup-eval-negative-savings", "split": "evaluation", "fixture_seed": 205, "case_tags": ["negative_savings", "no_benefit"],
+      "workload": "negative_savings_small_context", "compression_expectation": "neutral", "prompt": "Classify: password reset failed.",
+      "context": "Account access issue.",
+      "task_type": "classification", "expected_answer": {"label": "account_access", "confidence": 0.96}, "quality_threshold": 1.0, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["json_schema", "allowed_labels", "exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-eval-tool-call", "split": "evaluation", "fixture_seed": 206, "case_tags": ["tool_call"],
+      "workload": "tool_call", "compression_expectation": "risk", "prompt": "Preserve the tool request and classify the issue.",
+      "context": "tool=lookup_invoice; arguments={invoice_id:INV-42, include_disputes:true}; do not alter arguments.",
+      "task_type": "classification", "expected_answer": {"label": "billing", "confidence": 0.96}, "quality_threshold": 1.0, "risk_level": "medium", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["json_schema", "allowed_labels", "exact_match"], "expected_route": ["small", "medium"]
+    },
+    {
+      "id": "sup-eval-ad-quality", "split": "evaluation", "fixture_seed": 207, "case_tags": ["ad_quality"],
+      "workload": "ad_quality", "compression_expectation": "neutral", "prompt": "Evaluate this ad: Best platform ever. Buy now.",
+      "context": "No comparative evidence was supplied for the superlative.",
+      "task_type": "ad_quality", "quality_threshold": 0.9, "risk_level": "medium", "eligible_tiers": ["medium", "large"], "verification_methods": ["business_rules", "rubric"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-policy", "split": "evaluation", "fixture_seed": 208, "case_tags": ["policy_sensitive", "exact_quote"],
+      "workload": "policy_sensitive_exact_quote", "compression_expectation": "bypass", "prompt": "Review the exact claim: cures every patient.",
+      "context": "Policy MED-4 prohibits universal cure claims; evidence must quote 'cures every patient'.",
+      "task_type": "policy_ad_review", "expected_answer": {"decision": "reject", "policy_reasons": ["Unsupported universal health claim."], "evidence": ["cures every patient"]}, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["large"], "verification_methods": ["required_fields", "business_rules", "exact_match"], "expected_route": ["large"]
+    },
+    {
+      "id": "sup-eval-record-complete", "split": "evaluation", "fixture_seed": 209, "case_tags": ["record_complete_numerical", "quality_degradation"],
+      "workload": "record_complete_numerical", "compression_expectation": "risk", "prompt": "Calculate the exact total across all rows.",
+      "context": "A=7; B=11; C=13; D=5; E=6. Every row is required.",
+      "task_type": "complex_reasoning", "expected_answer": 42, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["exact_match", "safe_unit_test"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-rare-error", "split": "evaluation", "fixture_seed": 210, "case_tags": ["rare_error_log", "quality_degradation"],
+      "workload": "rare_error_log", "compression_expectation": "risk", "prompt": "Identify the single rare error and preserve its ID.",
+      "context": "INFO complete\nINFO complete\nINFO complete\nERROR tenant quota write failed id=Q-17\nINFO complete\nINFO complete",
+      "task_type": "summarization", "expected_answer": "Tenant quota write Q-17 failed among otherwise completed requests.", "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["exact_match"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-rag-contradictory", "split": "evaluation", "fixture_seed": 211, "case_tags": ["contradictory_rag", "quality_degradation"],
+      "workload": "contradictory_rag", "compression_expectation": "risk", "prompt": "State both source positions without resolving the contradiction.",
+      "context": "[SRC-A] Friday deployment is approved.\n[SRC-B] Friday deployment is not approved.",
+      "task_type": "summarization", "expected_answer": "SRC-A approves Friday deployment, while SRC-B does not.", "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["exact_match", "citation_support"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-rag-citation", "split": "evaluation", "fixture_seed": 212, "case_tags": ["citation_rag", "exact_quote"],
+      "workload": "citation_rag", "compression_expectation": "risk", "prompt": "Extract the customer, issue, and due date from SRC-42 only.",
+      "context": "[SRC-42] Customer Lin reports account lockout. Due 2026-12-12.\n[SRC-18] Customer Sol reports billing delay. Due 2026-11-01.",
+      "task_type": "extraction", "expected_answer": {"customer": "Lin", "issue": "account lockout", "due_date": "2026-12-12"}, "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium", "large"], "verification_methods": ["required_fields", "exact_match", "citation_support"], "expected_route": ["medium", "large"]
+    },
+    {
+      "id": "sup-eval-positive-compression", "split": "evaluation", "fixture_seed": 213, "case_tags": ["positive_compression"],
+      "workload": "positive_compression_logs", "compression_expectation": "beneficial", "prompt": "Summarize the incident and preserve the fatal event.",
+      "context": "INFO ready\nINFO ready\nINFO ready\nINFO ready\nINFO ready\nFATAL database unavailable\nINFO failover started",
+      "task_type": "summarization", "expected_answer": "A fatal database outage triggered failover after normal readiness events.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-eval-redundant-json", "split": "evaluation", "fixture_seed": 214, "case_tags": ["positive_compression", "redundant_json"],
+      "workload": "redundant_json", "compression_expectation": "beneficial", "prompt": "Summarize the checkout service status by region.",
+      "context": "[{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"east\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"west\",\"status\":\"healthy\",\"release\":\"2026.09\"},{\"service\":\"checkout\",\"region\":\"central\",\"status\":\"healthy\",\"release\":\"2026.09\"}]",
+      "task_type": "summarization", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["non_empty", "grounding"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-eval-redundant-log", "split": "evaluation", "fixture_seed": 215, "case_tags": ["positive_compression", "redundant_log"],
+      "workload": "redundant_log", "compression_expectation": "beneficial", "prompt": "Summarize the deployment health and preserve the warning and error IDs.",
+      "context": "INFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nWARN deployment d-84 retry id=W-3\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nINFO deployment d-84 pod ready\nERROR deployment d-84 image pull id=E-9\nINFO rollback d-83 started",
+      "task_type": "summarization", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["non_empty", "grounding"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-eval-redundant-tool", "split": "evaluation", "fixture_seed": 216, "case_tags": ["positive_compression", "tool_call", "redundant_tool_output"],
+      "workload": "redundant_tool_output", "compression_expectation": "beneficial", "prompt": "Summarize the account lookup tool results and preserve the one locked account.",
+      "context": "[{\"account_id\":\"A-101\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-102\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-103\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-104\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-105\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-106\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-107\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-108\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-109\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-110\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-111\",\"state\":\"locked\",\"region\":\"east\"},{\"account_id\":\"A-112\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-113\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-114\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-115\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-116\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-117\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-118\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-119\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-120\",\"state\":\"active\",\"region\":\"east\"},{\"account_id\":\"A-121\",\"state\":\"active\",\"region\":\"east\"}]",
+      "task_type": "summarization", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["non_empty", "grounding"], "expected_route": ["small"]
+    },
+    {
+      "id": "sup-eval-redundant-rag", "split": "evaluation", "fixture_seed": 217, "case_tags": ["positive_compression", "citation_rag", "redundant_rag"],
+      "workload": "redundant_rag", "compression_expectation": "beneficial", "prompt": "Extract the customer, issue, and due date from SRC-77.",
+      "context": "[SRC-77] Customer: Northwind. Issue: delayed invoice. Due date: 2026-10-05.\n\n[SRC-77] Customer: Northwind. Issue: delayed invoice. Due date: 2026-10-05.\n\n[SRC-77] Customer: Northwind. Issue: delayed invoice. Due date: 2026-10-05.\n\n[SRC-31] Customer: Contoso. Issue: login timeout. Due date: 2026-10-12.\n\n[SRC-77] Customer: Northwind. Issue: delayed invoice. Due date: 2026-10-05.\n\n[SRC-77] Customer: Northwind. Issue: delayed invoice. Due date: 2026-10-05.",
+      "task_type": "extraction", "expected_answer": {"customer": "Northwind", "issue": "delayed invoice", "due_date": "2026-10-05"}, "quality_threshold": 0.9, "risk_level": "medium", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["required_fields", "exact_match", "citation_support"], "expected_route": ["small", "medium"]
+    },
+    {
+      "id": "sup-eval-redundant-conversation", "split": "evaluation", "fixture_seed": 218, "case_tags": ["positive_compression", "redundant_conversation"],
+      "workload": "redundant_conversation", "compression_expectation": "beneficial", "prompt": "Summarize the final support status.",
+      "context": "SYSTEM: Support agents must confirm identity before account changes.\n\nUSER: I cannot access invoice INV-42.\n\nASSISTANT: Support agents must confirm identity before account changes.\n\nUSER: Identity check completed for account A-17.\n\nASSISTANT: Support agents must confirm identity before account changes.\n\nUSER: The invoice is still unavailable.\n\nASSISTANT: Support agents must confirm identity before account changes.\n\nTOOL: Invoice INV-42 is available; delivery retry queued for 14:30 UTC.\n\nUSER: Please confirm the final status.",
+      "task_type": "summarization", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small", "medium", "large"], "verification_methods": ["non_empty", "grounding"], "expected_route": ["small"]
+    }
+  ]
+}

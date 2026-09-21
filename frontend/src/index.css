@@ -1,0 +1,31 @@
+:root {
+  --ink: #101a17;
+  --ink-soft: #1c2b26;
+  --muted: #5f6e68;
+  --paper: #ffffff;
+  --canvas: #eef2ed;
+  --line: #d8dfd9;
+  --line-strong: #b8c4bd;
+  --green: #087c70;
+  --coral: #d85d3d;
+  --amber: #c88a12;
+  --blue: #28657d;
+  --shadow-sm: 0 3px 10px rgba(16, 26, 23, .06);
+  --shadow-md: 0 16px 38px rgba(16, 26, 23, .10);
+  --sans: 'Aptos', 'Trebuchet MS', sans-serif;
+  --display: 'Bahnschrift', 'Franklin Gothic Medium', sans-serif;
+  --mono: 'Cascadia Code', 'Lucida Console', monospace;
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--canvas);
+  background-image: linear-gradient(rgba(8, 124, 112, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(8, 124, 112, .045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; color: var(--ink); background: var(--canvas); }
+button, textarea, input, select { font: inherit; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+::selection { color: white; background: var(--green); }

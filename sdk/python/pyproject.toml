@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cora-sdk"
+version = "0.1.0"
+description = "Typed Python client for the CORA inference optimization API"
+license = "Apache-2.0"
+authors = [{ name = "Sandeep Suri" }]
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<1"]
+
+[project.urls]
+Homepage = "https://github.com/sandeepsuri-ai/CORA"
+Issues = "https://github.com/sandeepsuri-ai/CORA/issues"
+Source = "https://github.com/sandeepsuri-ai/CORA"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cora_sdk = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

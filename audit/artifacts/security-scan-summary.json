@@ -1,0 +1,30 @@
+{
+  "audit_date": "2026-09-18",
+  "npm": {
+    "frontend_production_vulnerabilities": 0,
+    "typescript_sdk_production_vulnerabilities": 0
+  },
+  "available": {
+    "docker_scout": "1.24.0"
+  },
+  "unavailable": [
+    "pip-audit",
+    "bandit",
+    "semgrep",
+    "trivy",
+    "grype",
+    "syft",
+    "gitleaks",
+    "detect-secrets"
+  ],
+  "container_scan": {
+    "backend": "BLOCKED: Docker authentication required",
+    "frontend": "BLOCKED: Docker authentication required",
+    "critical_high_result_available": false
+  },
+  "regex_secret_search": {
+    "production_shaped_credentials_found": 0,
+    "test_fixture_values_found": 5,
+    "limitation": "Not equivalent to entropy or history scanning; repository has no commits."
+  }
+}

@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            backend/constraints.txt
+      - name: Install backend
+        working-directory: backend
+        run: python -m pip install -c constraints.txt -e ".[dev]"
+      - name: Validate migrations
+        working-directory: backend
+        env:
+          CORA_DATABASE_URL: sqlite:///./ci-migration.db
+        run: python -m alembic upgrade head
+      - name: Test with coverage
+        working-directory: backend
+        run: python -m pytest --cov=app --cov-report=term-missing --cov-fail-under=90
+      - name: Validate installed dependencies
+        working-directory: backend
+        run: python -m pip check
+      - name: Test Python SDK
+        working-directory: sdk/python
+        env:
+          PYTHONPATH: src
+        run: python -m pytest tests
+      - name: Verify frozen context evidence
+        working-directory: backend
+        run: python -m scripts.generate_context_evidence --check
+      - name: Verify superset benchmark evidence
+        working-directory: backend
+        run: python -m scripts.generate_superset_benchmark_evidence --check
+      - name: Verify experimental routing evidence
+        working-directory: backend
+        run: python -m scripts.generate_routing_policy_evidence --check
+      - name: Verify VAEG restoration evidence
+        working-directory: backend
+        run: python -m scripts.generate_vaeg_evidence --check
+      - name: Verify VAEG end-to-end evidence
+        working-directory: backend
+        run: python -m scripts.generate_vaeg_end_to_end_evidence --check
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend
+        working-directory: frontend
+        run: npm ci
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+      - name: Audit production dependencies
+        working-directory: frontend
+        run: npm audit --omit=dev
+      - name: Install TypeScript SDK
+        working-directory: sdk/typescript
+        run: npm ci
+      - name: Test TypeScript SDK
+        working-directory: sdk/typescript
+        run: npm test
+      - name: Audit TypeScript SDK production dependencies
+        working-directory: sdk/typescript
+        run: npm audit --omit=dev
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/constraints.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend
+        working-directory: backend
+        run: python -m pip install -c constraints.txt -e ".[dev]"
+      - name: Install frontend and browser
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps msedge
+      - name: Browser tests
+        working-directory: frontend
+        run: npm run test:e2e
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate development Compose
+        run: docker compose config --quiet
+      - name: Validate production Compose
+        env:
+          CORA_POSTGRES_TLS_DIR: ${{ github.workspace }}
+          CORA_POSTGRES_PASSWORD: ci-placeholder-password
+          CORA_DATABASE_URL: postgresql+psycopg://cora:ci-placeholder-password@postgres:5432/cora?sslmode=verify-full&sslrootcert=/run/secrets/postgres/ca.crt
+          CORA_ENCRYPTION_MASTER_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+          CORA_BOOTSTRAP_API_KEY: ci-placeholder-bootstrap-key-1234567890
+          CORA_WEBHOOK_SIGNING_KEY: ci-placeholder-webhook-signing-key-1234567890
+          CORA_ALLOWED_HOSTS: cora.example.test
+          CORA_CORS_ORIGINS: https://cora.example.test
+        run: docker compose -f compose.yaml -f compose.production.yaml config --quiet

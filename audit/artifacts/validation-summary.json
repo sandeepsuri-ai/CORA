@@ -1,0 +1,68 @@
+{
+  "audit_date": "2026-09-18",
+  "verdict": "NOT RELEASE READY",
+  "scores": {
+    "hackathon": 82,
+    "production": 34,
+    "startup_customer_pilot": 41
+  },
+  "plan_items": {
+    "total": 26,
+    "pass": 5,
+    "partial": 13,
+    "fail": 7,
+    "blocked": 1,
+    "not_applicable": 0
+  },
+  "backend": {
+    "passed": 326,
+    "failed": 0,
+    "skipped": 2,
+    "coverage_percent": 90.74,
+    "duration_seconds": 97.76,
+    "initial_runner_exit": 2,
+    "postgresql_only_passed": 2
+  },
+  "sdk": {
+    "python_passed": 9,
+    "typescript_passed": 8
+  },
+  "frontend": {
+    "build": "pass",
+    "lint": "pass",
+    "npm_vulnerabilities": 0,
+    "playwright_full": {
+      "passed": 21,
+      "failed": 2,
+      "skipped": 11,
+      "retries": 0
+    },
+    "playwright_focused_retry": {
+      "passed": 2,
+      "skipped": 1
+    }
+  },
+  "production_runtime": {
+    "image_build": "pass",
+    "backend_readiness": "pass",
+    "frontend_http": 200,
+    "frontend_health": "fail",
+    "compose_wait_exit": 1,
+    "backup_exit": 1
+  },
+  "required_e2e_scenarios": {
+    "total": 17,
+    "executed": 8,
+    "partial": 5,
+    "missing": 4
+  },
+  "slo": {
+    "requests": 50,
+    "concurrency": 5,
+    "failures": 0,
+    "p50_ms": 593.7103,
+    "p95_ms": 1090.5617,
+    "target_p95_ms": 500,
+    "status": "fail"
+  }
+}

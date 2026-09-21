@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      CORA_DATABASE_URL: sqlite:////data/cora.db
+    ports:
+      - "${CORA_BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
+    volumes:
+      - cora-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "${CORA_FRONTEND_PORT:-5173}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/_health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  cora-data:

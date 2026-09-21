@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "cora": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\backend\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": "${workspaceFolder}\\backend",
+      "env": {
+        "CORA_API_URL": "http://127.0.0.1:8000/api/v1",
+        "CORA_DASHBOARD_URL": "http://localhost:5173"
+      }
+    }
+  }
+}

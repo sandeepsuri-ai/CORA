@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "pass_priors": {
+    "low": {"small": 0.94, "medium": 0.98, "large": 0.99},
+    "medium": {"small": 0.72, "medium": 0.91, "large": 0.98},
+    "high": {"small": 0.45, "medium": 0.84, "large": 0.97}
+  },
+  "defaults": {
+    "quality_threshold": 0.80,
+    "max_cost_usd": 0.05,
+    "max_latency_ms": 10000,
+    "max_attempts": 3,
+    "provider_retry_count": 1,
+    "cache_ttl_seconds": 3600,
+    "route_outcome_memory_min_failures": 3,
+    "route_outcome_memory_prior_strength": 2,
+    "route_outcome_memory_ttl_seconds": 2592000
+  },
+  "optimization": {
+    "minimum_input_tokens": 80,
+    "dense_input_threshold": 0.85,
+    "low_redundancy_threshold": 0.05,
+    "information_risk": {
+      "conservative": 0.02,
+      "balanced": 0.08,
+      "aggressive": 0.18,
+      "reserved_marker": 0.10,
+      "code_bypass": 0.02,
+      "dense_bypass": 0.05
+    }
+  }
+}

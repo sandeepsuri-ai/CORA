@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "required": 17,
+    "executed": 8,
+    "partial": 5,
+    "missing": 4
+  },
+  "scenarios": [
+    {"id": 1, "status": "EXECUTED", "scenario": "Small model succeeds without escalation", "evidence": "backend/tests/test_agent_run.py::test_easy_classification_passes_on_small_model"},
+    {"id": 2, "status": "EXECUTED", "scenario": "Small model fails verification and escalates", "evidence": "backend/tests/test_agent_run.py::test_reasoning_failure_escalates_and_counts_all_attempts"},
+    {"id": 3, "status": "PARTIAL", "scenario": "Compression saves tokens without violating quality", "evidence": "backend/tests/test_context_optimization.py::test_agent_run_uses_optimized_context_and_reports_metrics", "gap": "Asserts token saving and full API path but not explicit final quality-threshold preservation."},
+    {"id": 4, "status": "EXECUTED", "scenario": "Compression rejected after information damage", "evidence": "backend/tests/test_recovery.py::test_engine_retries_same_model_with_original_context"},
+    {"id": 5, "status": "EXECUTED", "scenario": "Provider timeout triggers fallback", "evidence": "backend/tests/test_providers.py::test_transient_failure_retries_same_tier and ::test_provider_failure_escalates_to_next_tier"},
+    {"id": 6, "status": "PARTIAL", "scenario": "Optional plugin missing", "evidence": "backend/tests/test_plugin_contracts.py::test_missing_optional_plugin_degrades_without_importing", "gap": "Registry unit path only; optional adapters are not production-wired."},
+    {"id": 7, "status": "PARTIAL", "scenario": "Plugin raises an exception", "evidence": "backend/tests/test_trulens_adapter.py::test_evaluator_exception_is_non_authoritative_and_not_applicable", "gap": "Adapter unit path only; no public API engine integration."},
+    {"id": 8, "status": "EXECUTED", "scenario": "Same-tenant cache hit", "evidence": "backend/tests/test_cache.py::test_second_identical_request_uses_verified_exact_cache"},
+    {"id": 9, "status": "EXECUTED", "scenario": "Cross-tenant cache/reference access denied", "evidence": "backend/tests/test_intelligence.py::test_semantic_cache_is_project_isolated and backend/tests/test_reference_store_hardening.py::test_restore_denies_cross_scope_without_leaking_existence"},
+    {"id": 10, "status": "EXECUTED", "scenario": "Expired, deleted, and tampered reference", "evidence": "backend/tests/test_reference_store_hardening.py::test_expired_reference_returns_safe_missing_response, ::test_delete_is_scoped_and_deleted_reference_is_indistinguishable_from_missing, ::test_tampered_content_fails_hash_verification_and_is_removed"},
+    {"id": 11, "status": "MISSING", "scenario": "Streaming request cancellation", "gap": "SSE framing tests exist, but no disconnect test proves downstream work cancellation."},
+    {"id": 12, "status": "PARTIAL", "scenario": "Telemetry exporter unavailable", "evidence": "backend/tests/test_otlp_exporter.py::test_timeout_or_transport_failure_is_bounded_and_does_not_raise", "gap": "Exporter unit path only; OTLP is not wired into production engine events."},
+    {"id": 13, "status": "PARTIAL", "scenario": "Webhook duplicate and invalid signature", "evidence": "backend/tests/test_d3_queues.py::test_webhook_delivery_is_signed_and_idempotent", "gap": "Duplicate/idempotency and generated signature are tested; invalid-signature receiver rejection is not."},
+    {"id": 14, "status": "MISSING", "scenario": "Billing reconciliation involving retries and escalation", "gap": "Simple invoice reconciliation is tested, but no retry/escalation invoice scenario and money uses float."},
+    {"id": 15, "status": "MISSING", "scenario": "Learned router violates hard constraint and is overruled", "gap": "Promotion/rollback is tested, but no adversarial hard-constraint override test exists."},
+    {"id": 16, "status": "MISSING", "scenario": "Deployment restart during in-flight work", "gap": "No graceful termination or duplicate-work test exists; audit did not alter external/shared infrastructure."},
+    {"id": 17, "status": "EXECUTED", "scenario": "Repeated benchmark within tolerance", "evidence": "backend/tests/test_superset_benchmark.py::test_frozen_evaluation_output_is_deterministic plus independent two-database audit run"}
+  ]
+}

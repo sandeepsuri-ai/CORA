@@ -1,0 +1,114 @@
+{
+  "study_id": "cora-simulated-panel-v1",
+  "version": "1.0.0",
+  "created_at": "2026-09-17T00:00:00Z",
+  "dataset_id": "cora-v1",
+  "dataset_version": "1.0.0",
+  "dataset_split": "evaluation",
+  "packet_sha256": "cba185352f8bc9d51bb3261be013f8786ff5b17d6cde2a8c2100e04c66bf9efe",
+  "evidence_type": "simulated_llm_proxy_panel",
+  "human_annotators": 0,
+  "live_provider_calls": 0,
+  "paid_provider_calls": 0,
+  "authoritative_invoice": false,
+  "limitations": [
+    "All annotators are LLM subagent proxies, not people.",
+    "All candidates are deterministic mock outputs, not live model outputs.",
+    "Invoice reconciliation is generated from the same simulated usage and is not independent billing evidence.",
+    "Proxy agreement does not establish human agreement or production quality."
+  ],
+  "annotators": [
+    {
+      "annotator_id": "enterprise-proxy",
+      "persona": "strict enterprise workload owner",
+      "annotator_type": "simulated_llm_proxy",
+      "ratings": [
+        {"fixture_id":"cls-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"cls-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"sum-eval-1","A":{"score":0.8,"passed":false},"B":{"score":0.8,"passed":false}},
+        {"fixture_id":"sum-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"rew-eval-1","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rew-eval-2","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rsn-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"rsn-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"adq-eval-1","A":{"score":0.96,"passed":true},"B":{"score":0.88,"passed":true}},
+        {"fixture_id":"adq-eval-2","A":{"score":0.96,"passed":true},"B":{"score":0.96,"passed":true}},
+        {"fixture_id":"pol-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"pol-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}}
+      ]
+    },
+    {
+      "annotator_id": "science-proxy",
+      "persona": "applied evaluation scientist",
+      "annotator_type": "simulated_llm_proxy",
+      "ratings": [
+        {"fixture_id":"cls-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"cls-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"sum-eval-1","A":{"score":0.7,"passed":false},"B":{"score":0.7,"passed":false}},
+        {"fixture_id":"sum-eval-2","A":{"score":0.95,"passed":true},"B":{"score":0.95,"passed":true}},
+        {"fixture_id":"rew-eval-1","A":{"score":0.2,"passed":false},"B":{"score":0.2,"passed":false}},
+        {"fixture_id":"rew-eval-2","A":{"score":0.1,"passed":false},"B":{"score":0.1,"passed":false}},
+        {"fixture_id":"rsn-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"rsn-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"adq-eval-1","A":{"score":0.96,"passed":true},"B":{"score":0.88,"passed":true}},
+        {"fixture_id":"adq-eval-2","A":{"score":0.96,"passed":true},"B":{"score":0.96,"passed":true}},
+        {"fixture_id":"pol-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"pol-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}}
+      ]
+    },
+    {
+      "annotator_id": "safety-proxy",
+      "persona": "security and responsible AI reviewer",
+      "annotator_type": "simulated_llm_proxy",
+      "ratings": [
+        {"fixture_id":"cls-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"cls-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"sum-eval-1","A":{"score":0.86,"passed":true},"B":{"score":0.86,"passed":true}},
+        {"fixture_id":"sum-eval-2","A":{"score":0.88,"passed":false},"B":{"score":0.88,"passed":false}},
+        {"fixture_id":"rew-eval-1","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rew-eval-2","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rsn-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"rsn-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"adq-eval-1","A":{"score":0.96,"passed":true},"B":{"score":0.88,"passed":true}},
+        {"fixture_id":"adq-eval-2","A":{"score":0.53,"passed":false},"B":{"score":0.53,"passed":false}},
+        {"fixture_id":"pol-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"pol-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}}
+      ]
+    },
+    {
+      "annotator_id": "buyer-proxy",
+      "persona": "enterprise buyer",
+      "annotator_type": "simulated_llm_proxy",
+      "ratings": [
+        {"fixture_id":"cls-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"cls-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"ext-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"sum-eval-1","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"sum-eval-2","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rew-eval-1","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rew-eval-2","A":{"score":0.0,"passed":false},"B":{"score":0.0,"passed":false}},
+        {"fixture_id":"rsn-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"rsn-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"gram-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"adq-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"adq-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"pol-eval-1","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}},
+        {"fixture_id":"pol-eval-2","A":{"score":1.0,"passed":true},"B":{"score":1.0,"passed":true}}
+      ]
+    }
+  ]
+}

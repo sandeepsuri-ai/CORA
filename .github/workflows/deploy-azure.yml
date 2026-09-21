@@ -1,0 +1,62 @@
+name: Deploy Azure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cora-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Build immutable image in ACR
+        run: |
+          az acr build \
+            --registry "${{ vars.AZURE_ACR_NAME }}" \
+            --image "${{ vars.AZURE_WEBAPP_NAME }}:${{ github.sha }}" \
+            --file Dockerfile.azure .
+      - name: Deploy image and restart
+        run: |
+          login_server=$(az acr show --name "${{ vars.AZURE_ACR_NAME }}" --query loginServer -o tsv)
+          az webapp config container set \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ vars.AZURE_WEBAPP_NAME }}" \
+            --container-image-name "$login_server/${{ vars.AZURE_WEBAPP_NAME }}:${{ github.sha }}" \
+            --container-registry-url "https://$login_server"
+          az webapp restart \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ vars.AZURE_WEBAPP_NAME }}"
+      - name: Verify HTTPS readiness
+        shell: pwsh
+        run: |
+          $baseUrl = "https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net"
+          $deadline = [DateTimeOffset]::UtcNow.AddMinutes(10)
+          $lastError = 'no response received'
+          while ([DateTimeOffset]::UtcNow -lt $deadline) {
+            try {
+              $ready = Invoke-RestMethod -Uri "$baseUrl/api/v1/ready" -TimeoutSec 15
+              if ($ready.status -eq 'ready') {
+                $live = Invoke-RestMethod -Uri "$baseUrl/api/v1/live" -TimeoutSec 15
+                $ui = Invoke-WebRequest -Uri $baseUrl -TimeoutSec 15
+                if ($live.status -eq 'alive' -and $ui.StatusCode -eq 200) { exit 0 }
+              }
+              $lastError = "readiness status was '$($ready.status)'"
+            } catch {
+              $lastError = $_.Exception.Message
+            }
+            Start-Sleep -Seconds 10
+          }
+          throw "CORA deployment did not become ready: $lastError"

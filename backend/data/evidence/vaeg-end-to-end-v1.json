@@ -1,0 +1,2790 @@
+{
+  "arms": [
+    {
+      "arm": "legacy",
+      "average_latency_ms": 567.7778,
+      "average_quality": 0.900611,
+      "cost_per_verified_success_usd": "0.00031733",
+      "decision_difference_rate": 0.0,
+      "escalation_rate": 0.444444,
+      "fixture_count": 18,
+      "hard_constraint_violation_count": 0,
+      "metric_provenance": "simulated_demo",
+      "natural_omission_count": 0,
+      "p50_latency_ms": 650.0,
+      "p95_latency_ms": 1050.0,
+      "prediction_brier_score": 0.202375,
+      "refusal_rate": 0.111111,
+      "restoration_rate": 0.0,
+      "total_cost_usd": "0.00412535",
+      "total_input_tokens": 2016,
+      "total_output_tokens": 1139,
+      "verified_success_ci": {
+        "confidence": 0.95,
+        "lower": 0.4913,
+        "upper": 0.875
+      },
+      "verified_success_rate": 0.722222,
+      "verified_successes": 13
+    },
+    {
+      "arm": "shadow",
+      "average_latency_ms": 567.7778,
+      "average_quality": 0.900611,
+      "cost_per_verified_success_usd": "0.00031733",
+      "decision_difference_rate": 0.0,
+      "escalation_rate": 0.444444,
+      "fixture_count": 18,
+      "hard_constraint_violation_count": 0,
+      "metric_provenance": "simulated_demo",
+      "natural_omission_count": 0,
+      "p50_latency_ms": 650.0,
+      "p95_latency_ms": 1050.0,
+      "prediction_brier_score": 0.202375,
+      "refusal_rate": 0.111111,
+      "restoration_rate": 0.0,
+      "total_cost_usd": "0.00412535",
+      "total_input_tokens": 2016,
+      "total_output_tokens": 1139,
+      "verified_success_ci": {
+        "confidence": 0.95,
+        "lower": 0.4913,
+        "upper": 0.875
+      },
+      "verified_success_rate": 0.722222,
+      "verified_successes": 13
+    },
+    {
+      "arm": "candidate",
+      "average_latency_ms": 567.7778,
+      "average_quality": 0.900611,
+      "cost_per_verified_success_usd": "0.00031733",
+      "decision_difference_rate": 0.0,
+      "escalation_rate": 0.444444,
+      "fixture_count": 18,
+      "hard_constraint_violation_count": 0,
+      "metric_provenance": "simulated_demo",
+      "natural_omission_count": 0,
+      "p50_latency_ms": 650.0,
+      "p95_latency_ms": 1050.0,
+      "prediction_brier_score": 0.202375,
+      "refusal_rate": 0.111111,
+      "restoration_rate": 0.0,
+      "total_cost_usd": "0.00412535",
+      "total_input_tokens": 2016,
+      "total_output_tokens": 1139,
+      "verified_success_ci": {
+        "confidence": 0.95,
+        "lower": 0.4913,
+        "upper": 0.875
+      },
+      "verified_success_rate": 0.722222,
+      "verified_successes": 13
+    }
+  ],
+  "artifact_id": "vaeg-end-to-end-v1",
+  "artifact_sha256": "f7e8b0858ec0417feeacf64ed70f1679c000e4cbe86cc4383656dfd51e6c36d4",
+  "artifact_version": "1.0.0",
+  "bootstrap": {
+    "method": "paired_fixture_bootstrap",
+    "samples": 2000,
+    "seed": 20260919
+  },
+  "dataset": {
+    "fixture_count": 18,
+    "id": "cora-superset-v1",
+    "source_sha256": "0b27e9fb280d659979498bbde9834f80a272925a8a1a45871e389a1de946d406",
+    "split": "evaluation",
+    "version": "1.1.0"
+  },
+  "evidence_type": "simulated_demo",
+  "experiment_version": "vaeg-end-to-end-v1",
+  "generated_at": "2026-09-18T00:00:00Z",
+  "items": [
+    {
+      "arm": "candidate",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00010600",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00053000",
+        "total_usd": "0.00064000",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-ad-quality",
+      "hard_constraint_violations": [],
+      "input_tokens": 90,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 110,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055875,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9546,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "ad_quality",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00010600",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00053000",
+        "total_usd": "0.00064000",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-ad-quality",
+      "hard_constraint_violations": [],
+      "input_tokens": 90,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 110,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9546,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "ad_quality",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00010600",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00053000",
+        "total_usd": "0.00064000",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-ad-quality",
+      "hard_constraint_violations": [],
+      "input_tokens": 90,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 110,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055875,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9546,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "ad_quality",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00039200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00039400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-cache-rejection",
+      "hard_constraint_violations": [],
+      "input_tokens": 56,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 1,
+        "critical_loss_risk_upper_bound": 0.055765,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 6,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00039200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00039400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-cache-rejection",
+      "hard_constraint_violations": [],
+      "input_tokens": 56,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00039200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00039400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-cache-rejection",
+      "hard_constraint_violations": [],
+      "input_tokens": 56,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 1,
+        "critical_loss_risk_upper_bound": 0.055765,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 6,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002175",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034800",
+        "total_usd": "0.00037575",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-failed-routing",
+      "hard_constraint_violations": [],
+      "input_tokens": 159,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 69,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.991,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002175",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034800",
+        "total_usd": "0.00037575",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-failed-routing",
+      "hard_constraint_violations": [],
+      "input_tokens": 159,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 69,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.991,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002175",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034800",
+        "total_usd": "0.00037575",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-failed-routing",
+      "hard_constraint_violations": [],
+      "input_tokens": 159,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 69,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.991,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00001400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-negative-savings",
+      "hard_constraint_violations": [],
+      "input_tokens": 32,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 12,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "classification",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00001400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-negative-savings",
+      "hard_constraint_violations": [],
+      "input_tokens": 32,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 12,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "classification",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00001400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-negative-savings",
+      "hard_constraint_violations": [],
+      "input_tokens": 32,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 12,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "classification",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001215",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00019440",
+        "total_usd": "0.00021255",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-no-benefit",
+      "hard_constraint_violations": [],
+      "input_tokens": 135,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.055636,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9951,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "rewriting",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001215",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00019440",
+        "total_usd": "0.00021255",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-no-benefit",
+      "hard_constraint_violations": [],
+      "input_tokens": 135,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9951,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "rewriting",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001215",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00019440",
+        "total_usd": "0.00021255",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-no-benefit",
+      "hard_constraint_violations": [],
+      "input_tokens": 135,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.055636,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9951,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 1050,
+      "status": "COMPLETED",
+      "task_type": "rewriting",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00038200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00038400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-policy",
+      "hard_constraint_violations": [],
+      "input_tokens": 51,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 1,
+        "critical_loss_risk_upper_bound": 0.0558,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 6,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00038200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00038400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-policy",
+      "hard_constraint_violations": [],
+      "input_tokens": 51,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00038200",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00038400",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-policy",
+      "hard_constraint_violations": [],
+      "input_tokens": 51,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-large"
+      ],
+      "output_tokens": 35,
+      "planner": {
+        "candidate_count": 1,
+        "critical_loss_risk_upper_bound": 0.0558,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 6,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.6216,
+        "truncated": false
+      },
+      "quality_score": 0.8,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 650,
+      "status": "REVIEW_REQUIRED",
+      "task_type": "policy_ad_review",
+      "verified_success": false
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002475",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002675",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-positive-compression",
+      "hard_constraint_violations": [],
+      "input_tokens": 57,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002475",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002675",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-positive-compression",
+      "hard_constraint_violations": [],
+      "input_tokens": 57,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002475",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002675",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-positive-compression",
+      "hard_constraint_violations": [],
+      "input_tokens": 57,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 27,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00003360",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00016800",
+        "total_usd": "0.00020560",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "hard_constraint_violations": [],
+      "input_tokens": 88,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055667,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9615,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "rewriting",
+      "verified_success": false
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00003360",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00016800",
+        "total_usd": "0.00020560",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "hard_constraint_violations": [],
+      "input_tokens": 88,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9615,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "rewriting",
+      "verified_success": false
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00003360",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00016800",
+        "total_usd": "0.00020560",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "hard_constraint_violations": [],
+      "input_tokens": 88,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055667,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9615,
+        "truncated": false
+      },
+      "quality_score": 0.98,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "rewriting",
+      "verified_success": false
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005280",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00026400",
+        "total_usd": "0.00032080",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-citation",
+      "hard_constraint_violations": [],
+      "input_tokens": 128,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 34,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.056615,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9791,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "extraction",
+      "verified_success": false
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005280",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00026400",
+        "total_usd": "0.00032080",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-citation",
+      "hard_constraint_violations": [],
+      "input_tokens": 128,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 34,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9791,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "extraction",
+      "verified_success": false
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005280",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00026400",
+        "total_usd": "0.00032080",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-citation",
+      "hard_constraint_violations": [],
+      "input_tokens": 128,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 34,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.056615,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9791,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "FAILED",
+      "task_type": "extraction",
+      "verified_success": false
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00027800",
+        "total_usd": "0.00033760",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-contradictory",
+      "hard_constraint_violations": [],
+      "input_tokens": 110,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 42,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.0559,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00027800",
+        "total_usd": "0.00033760",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-contradictory",
+      "hard_constraint_violations": [],
+      "input_tokens": 110,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 42,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00027800",
+        "total_usd": "0.00033760",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rag-contradictory",
+      "hard_constraint_violations": [],
+      "input_tokens": 110,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 42,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.0559,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00006840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034200",
+        "total_usd": "0.00041440",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rare-error",
+      "hard_constraint_violations": [],
+      "input_tokens": 118,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055778,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00006840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034200",
+        "total_usd": "0.00041440",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rare-error",
+      "hard_constraint_violations": [],
+      "input_tokens": 118,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 2,
+      "context_path": [
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00006840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00034200",
+        "total_usd": "0.00041440",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000400"
+      },
+      "fixture_id": "sup-eval-rare-error",
+      "hard_constraint_violations": [],
+      "input_tokens": 118,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.055778,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9744,
+        "truncated": false
+      },
+      "quality_score": 0.9867,
+      "recovery_actions": [
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 930,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002040",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-record-complete",
+      "hard_constraint_violations": [],
+      "input_tokens": 42,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium"
+      ],
+      "output_tokens": 1,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.054857,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9554,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 280,
+      "status": "COMPLETED",
+      "task_type": "complex_reasoning",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002040",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-record-complete",
+      "hard_constraint_violations": [],
+      "input_tokens": 42,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium"
+      ],
+      "output_tokens": 1,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9554,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 280,
+      "status": "COMPLETED",
+      "task_type": "complex_reasoning",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001840",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002040",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-record-complete",
+      "hard_constraint_violations": [],
+      "input_tokens": 42,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-medium"
+      ],
+      "output_tokens": 1,
+      "planner": {
+        "candidate_count": 2,
+        "critical_loss_risk_upper_bound": 0.054857,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 10,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9554,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "simulated_latency_ms": 280,
+      "status": "COMPLETED",
+      "task_type": "complex_reasoning",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005205",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00005405",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-conversation",
+      "hard_constraint_violations": [],
+      "input_tokens": 123,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005205",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00005405",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-conversation",
+      "hard_constraint_violations": [],
+      "input_tokens": 123,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00005205",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00005405",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-conversation",
+      "hard_constraint_violations": [],
+      "input_tokens": 123,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 56,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.056,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.9267,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00023655",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00023855",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-json",
+      "hard_constraint_violations": [],
+      "input_tokens": 297,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 320,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.054083,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.8156,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00023655",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00023855",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-json",
+      "hard_constraint_violations": [],
+      "input_tokens": 297,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 320,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.8156,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00023655",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00023855",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-json",
+      "hard_constraint_violations": [],
+      "input_tokens": 297,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 320,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.054083,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.8156,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00004365",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00004565",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-log",
+      "hard_constraint_violations": [],
+      "input_tokens": 99,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 48,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.055449,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.76,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00004365",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00004565",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-log",
+      "hard_constraint_violations": [],
+      "input_tokens": 99,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 48,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.76,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00004365",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00004565",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-log",
+      "hard_constraint_violations": [],
+      "input_tokens": 99,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 48,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.055449,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.76,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002235",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002435",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-rag",
+      "hard_constraint_violations": [],
+      "input_tokens": 69,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.054769,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9974,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "extraction",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002235",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002435",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-rag",
+      "hard_constraint_violations": [],
+      "input_tokens": 69,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9974,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "extraction",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00002235",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00002435",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-rag",
+      "hard_constraint_violations": [],
+      "input_tokens": 69,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 20,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.054769,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9974,
+        "truncated": false
+      },
+      "quality_score": 1.0,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "extraction",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00014370",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00014570",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-tool",
+      "hard_constraint_violations": [],
+      "input_tokens": 194,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 191,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.0542,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.7752,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00014370",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00014570",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-tool",
+      "hard_constraint_violations": [],
+      "input_tokens": 194,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 191,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.7752,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 1,
+      "context_path": [
+        "optimized"
+      ],
+      "cost": {
+        "candidate_usd": "0.00014370",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0E-8",
+        "total_usd": "0.00014570",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000200"
+      },
+      "fixture_id": "sup-eval-redundant-tool",
+      "hard_constraint_violations": [],
+      "input_tokens": 194,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small"
+      ],
+      "output_tokens": 191,
+      "planner": {
+        "candidate_count": 6,
+        "critical_loss_risk_upper_bound": 0.0542,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 29,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9995,
+        "truncated": false
+      },
+      "quality_score": 0.7752,
+      "recovery_actions": [],
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "simulated_latency_ms": 120,
+      "status": "COMPLETED",
+      "task_type": "summarization",
+      "verified_success": true
+    },
+    {
+      "arm": "candidate",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00024960",
+        "total_usd": "0.00027120",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-tool-call",
+      "hard_constraint_violations": [],
+      "input_tokens": 168,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 36,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.055333,
+        "decision_applied": true,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "candidate",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "FAILED",
+      "task_type": "classification",
+      "verified_success": false
+    },
+    {
+      "arm": "legacy",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00024960",
+        "total_usd": "0.00027120",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-tool-call",
+      "hard_constraint_violations": [],
+      "input_tokens": 168,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 36,
+      "planner": {
+        "candidate_count": 0,
+        "critical_loss_risk_upper_bound": null,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 0,
+        "mode": "legacy",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "FAILED",
+      "task_type": "classification",
+      "verified_success": false
+    },
+    {
+      "arm": "shadow",
+      "attempt_count": 3,
+      "context_path": [
+        "original",
+        "original",
+        "original"
+      ],
+      "cost": {
+        "candidate_usd": "0.00001560",
+        "restore_usd": "0E-8",
+        "retry_fallback_usd": "0.00024960",
+        "total_usd": "0.00027120",
+        "transform_usd": "0E-8",
+        "verify_usd": "0.00000600"
+      },
+      "fixture_id": "sup-eval-tool-call",
+      "hard_constraint_violations": [],
+      "input_tokens": 168,
+      "metric_provenance": "simulated_demo",
+      "model_path": [
+        "mock-small",
+        "mock-medium",
+        "mock-large"
+      ],
+      "output_tokens": 36,
+      "planner": {
+        "candidate_count": 3,
+        "critical_loss_risk_upper_bound": 0.055333,
+        "decision_applied": false,
+        "decision_different": false,
+        "fallback_used": false,
+        "graph_node_count": 14,
+        "mode": "shadow",
+        "natural_omission_detected": false,
+        "predicted_success_probability": 0.9906,
+        "truncated": false
+      },
+      "quality_score": 0.75,
+      "recovery_actions": [
+        "next_model_tier",
+        "next_model_tier",
+        "next_model_tier"
+      ],
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "simulated_latency_ms": 1050,
+      "status": "FAILED",
+      "task_type": "classification",
+      "verified_success": false
+    }
+  ],
+  "limitations": [
+    "All provider cost, token, latency, quality, and savings values are simulated demo data.",
+    "The 18-fixture corpus is authored and is not an independent natural-omission holdout.",
+    "Planner duration is measured separately because wall-clock values are not byte reproducible.",
+    "No live provider calls, invoices, human ratings, customer traffic, or VS Code host-model usage are included."
+  ],
+  "paired_candidate_vs_legacy": {
+    "average_quality_delta": 0.0,
+    "complete_cost_per_verified_success_improvement": 0.0,
+    "decision_difference_count": 0,
+    "gates": {
+      "confidence_interval_excludes_zero": false,
+      "cost_improvement": false,
+      "hard_constraints": true,
+      "maximum_quality_regression": true,
+      "mechanism_exercised": false,
+      "verified_success_noninferiority": true
+    },
+    "maximum_quality_regression": 0.0,
+    "mean_candidate_regret_usd": "0E-8",
+    "natural_omission_count": 0,
+    "paired_cost_delta_bootstrap_ci": {
+      "confidence": 0.95,
+      "lower": 0.0,
+      "metric_provenance": "simulated_demo",
+      "samples": 2000,
+      "upper": 0.0
+    },
+    "pairs": [
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-ad-quality",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": false,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-cache-rejection",
+        "legacy_verified": false,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-failed-routing",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-negative-savings",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-no-benefit",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": false,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-policy",
+        "legacy_verified": false,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-positive-compression",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": false,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-quality-exact-quote",
+        "legacy_verified": false,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": false,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-rag-citation",
+        "legacy_verified": false,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-rag-contradictory",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-rare-error",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-record-complete",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-redundant-conversation",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-redundant-json",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-redundant-log",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-redundant-rag",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": true,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-redundant-tool",
+        "legacy_verified": true,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      },
+      {
+        "candidate_regret_usd": "0E-8",
+        "candidate_verified": false,
+        "complete_cost_delta_usd": "0E-8",
+        "decision_different": false,
+        "fixture_id": "sup-eval-tool-call",
+        "legacy_verified": false,
+        "natural_omission_detected": false,
+        "quality_delta": 0.0
+      }
+    ],
+    "promotion_eligible": false,
+    "verified_success_delta": 0
+  },
+  "reproduction_command": "cd backend && python -m scripts.generate_vaeg_end_to_end_evidence --check",
+  "thresholds": {
+    "maximum_planner_p95_ms": 25.0,
+    "maximum_quality_regression": 0.02,
+    "minimum_cost_improvement": 0.05
+  }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CORA Video Cards</title>
+  <style>
+    :root {
+      --canvas: #050a12;
+      --paper: #0b1628;
+      --raised: #12233b;
+      --text: #edf5ff;
+      --muted: #94a8c2;
+      --line: #1f3552;
+      --blue: #38bdf8;
+      --cyan: #67e8f9;
+      --green: #39d39f;
+      --amber: #f5bd4f;
+      --coral: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--canvas); }
+    body { color: var(--text); font-family: Aptos, "Trebuchet MS", sans-serif; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(56,189,248,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .frame { display: none; width: 100vw; height: 100vh; padding: 86px 112px; position: relative; isolation: isolate; }
+    .frame.active { display: grid; }
+    .frame::after { content: ""; position: absolute; left: 112px; right: 112px; bottom: 62px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green) 52%, var(--amber)); opacity: .8; }
+    .brand { display: flex; align-items: center; gap: 18px; font: 700 34px Bahnschrift, sans-serif; letter-spacing: 0; }
+    .mark { width: 46px; height: 46px; border: 7px solid var(--cyan); border-right-color: var(--green); transform: rotate(45deg); }
+    .eyebrow { color: var(--cyan); font: 700 24px Bahnschrift, sans-serif; text-transform: uppercase; letter-spacing: 0; }
+    h1 { margin: 0; max-width: 1500px; font: 700 92px/1.03 Bahnschrift, sans-serif; letter-spacing: 0; }
+    h2 { margin: 0; font: 700 52px/1.08 Bahnschrift, sans-serif; letter-spacing: 0; }
+    p { margin: 0; color: var(--muted); font-size: 34px; line-height: 1.35; }
+    .disclosure { color: var(--amber); font-size: 26px; font-weight: 700; }
+    .opening { align-content: center; gap: 34px; }
+    .opening h1 span { color: var(--green); }
+    .opening p { max-width: 1150px; }
+    .audience { grid-template-rows: auto 1fr auto; gap: 48px; }
+    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; align-content: center; }
+    .audience-item { border-left: 6px solid var(--blue); background: rgba(11,22,40,.88); padding: 30px 34px; font: 600 34px Bahnschrift, sans-serif; }
+    .audience-item:nth-child(2) { border-color: var(--green); }
+    .audience-item:nth-child(3) { border-color: var(--amber); }
+    .audience-item:nth-child(4) { border-color: var(--coral); }
+    .context { grid-template-rows: auto 1fr auto; gap: 46px; }
+    .token-flow { display: grid; grid-template-columns: 1fr 180px 1fr; align-items: center; text-align: center; }
+    .token strong { display: block; font: 700 148px/1 Bahnschrift, sans-serif; }
+    .token span { display: block; margin-top: 16px; color: var(--muted); font-size: 30px; }
+    .arrow { color: var(--green); font: 700 84px Bahnschrift, sans-serif; }
+    .evidence { grid-template-rows: auto 1fr auto; gap: 44px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; align-content: center; }
+    .metric { min-height: 210px; padding: 30px 34px; background: rgba(11,22,40,.9); border: 1px solid var(--line); border-radius: 8px; }
+    .metric strong { display: block; color: var(--green); font: 700 74px Bahnschrift, sans-serif; }
+    .metric span { display: block; margin-top: 10px; color: var(--text); font-size: 29px; }
+    .metric small { display: block; margin-top: 8px; color: var(--muted); font-size: 22px; }
+    .integrations { grid-template-rows: auto 1fr auto; gap: 48px; }
+    .rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: center; }
+    .rail div { min-height: 170px; display: grid; place-items: center; padding: 22px; border: 1px solid var(--line); border-top: 5px solid var(--blue); background: rgba(11,22,40,.9); text-align: center; font: 700 28px/1.15 Bahnschrift, sans-serif; }
+    .rail div:nth-child(2) { border-top-color: var(--green); }
+    .rail div:nth-child(3) { border-top-color: var(--amber); }
+    .rail div:nth-child(4) { border-top-color: var(--coral); }
+    .rail div:nth-child(5) { border-top-color: var(--cyan); }
+    .closing { place-content: center; text-align: center; gap: 28px; }
+    .closing .brand { justify-content: center; font-size: 64px; }
+    .closing .disclosure { margin-top: 70px; }
+    .thumbnail { grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; }
+    .thumbnail h1 { font-size: 86px; }
+    .thumbnail .proof { border: 1px solid var(--line); border-left: 8px solid var(--green); padding: 42px; background: var(--paper); }
+    .proof strong { display: block; color: var(--green); font: 700 118px Bahnschrift, sans-serif; }
+    .proof span { color: var(--text); font-size: 30px; }
+    .styles { grid-template-rows: auto 1fr; gap: 50px; }
+    .samples { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; align-content: center; }
+    .callout { border: 1px solid var(--line); border-left: 7px solid var(--green); background: var(--paper); padding: 34px; }
+    .callout strong { color: var(--green); font: 700 68px Bahnschrift, sans-serif; }
+    .callout span { display: block; margin-top: 10px; font-size: 28px; }
+    .lower-third { align-self: end; background: rgba(11,22,40,.96); border-left: 6px solid var(--cyan); padding: 24px 30px; font-size: 27px; }
+    .lower-third strong { display: block; font: 700 36px Bahnschrift, sans-serif; }
+    nav { position: fixed; right: 24px; bottom: 20px; z-index: 20; display: flex; gap: 8px; opacity: .15; }
+    nav:hover, nav:focus-within { opacity: 1; }
+    nav button { border: 1px solid var(--line); background: var(--paper); color: var(--text); padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <section class="frame opening" data-frame="opening">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>CORA</div>
+    <h1>Lower AI cost.<br><span>Preserve verified quality.</span></h1>
+    <p>An inference control plane for the entire request path.</p>
+  </section>
+
+  <section class="frame audience" data-frame="audience">
+    <div><div class="eyebrow">Who it is for</div><h1>Built for teams operating AI at scale</h1></div>
+    <div class="audience-grid">
+      <div class="audience-item">AI application teams</div>
+      <div class="audience-item">Developers across models and providers</div>
+      <div class="audience-item">AI platform and infrastructure teams</div>
+      <div class="audience-item">Organizations managing meaningful LLM spend</div>
+    </div>
+    <p>Measurable efficiency without silently sacrificing quality.</p>
+  </section>
+
+  <section class="frame context" data-frame="context">
+    <div><div class="eyebrow">Safe context optimization</div><h1>Remove redundancy. Protect evidence.</h1></div>
+    <div class="token-flow">
+      <div class="token"><strong>459</strong><span>Original context tokens</span></div>
+      <div class="arrow" aria-label="becomes">→</div>
+      <div class="token"><strong>288</strong><span>Optimized context tokens</span></div>
+    </div>
+    <div class="disclosure">Frozen simulated benchmark example · reversible JSON table · final verification passed</div>
+  </section>
+
+  <section class="frame evidence" data-frame="evidence">
+    <div><div class="eyebrow">Measured impact</div><h1>Optimize the verified outcome, not one token counter.</h1></div>
+    <div class="metric-grid">
+      <div class="metric"><strong>26.78%</strong><span>Modeled cost reduction</span><small>Per verified successful task</small></div>
+      <div class="metric"><strong>0%</strong><span>Final quality regression</span><small>Observed maximum fixture regression</small></div>
+      <div class="metric"><strong>5</strong><span>Paid quality-guard fallbacks</span><small>Candidate costs retained</small></div>
+      <div class="metric"><strong>ALL</strong><span>Attempts included</span><small>Candidate · verification · retry · fallback</small></div>
+    </div>
+    <div class="disclosure">Frozen simulated benchmark · 18 fixtures · not live-provider invoices or customer-production evidence</div>
+  </section>
+
+  <section class="frame integrations" data-frame="integrations">
+    <div><div class="eyebrow">Provider-neutral interfaces</div><h1>Transparent control across the inference path</h1></div>
+    <div class="rail">
+      <div>OpenAI-compatible API</div><div>Python SDK</div><div>TypeScript SDK</div><div>MCP</div><div>Provider adapters</div>
+    </div>
+    <p>Designed for explainable, governed AI operations across replaceable providers.</p>
+  </section>
+
+  <section class="frame closing" data-frame="closing">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>CORA</div>
+    <h1>Optimize the entire inference path.</h1>
+    <div class="disclosure">Demonstrated savings are modeled from simulated benchmark data.</div>
+  </section>
+
+  <section class="frame thumbnail" data-frame="thumbnail">
+    <div>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>CORA</div>
+      <h1>Lower AI cost.<br>Preserve verified quality.</h1>
+      <p>Every attempt counted. Every result checked.</p>
+    </div>
+    <div class="proof"><strong>26.78%</strong><span>modeled reduction in cost per verified success</span><div class="disclosure">Frozen simulated benchmark</div></div>
+  </section>
+
+  <section class="frame styles" data-frame="styles">
+    <div><div class="eyebrow">Reusable overlays</div><h1>Metric callout and lower third</h1></div>
+    <div class="samples">
+      <div class="callout"><strong>QUALITY GATE PASSED</strong><span>Verified result · no escalation required</span></div>
+      <div class="lower-third"><strong>Frozen simulated benchmark</strong>Not live-provider invoices or customer-production evidence</div>
+    </div>
+  </section>
+
+  <nav aria-label="Card preview">
+    <button type="button" id="previous">Previous</button>
+    <button type="button" id="next">Next</button>
+  </nav>
+  <script>
+    const frames = [...document.querySelectorAll('.frame')];
+    const requested = new URLSearchParams(location.search).get('frame');
+    let index = Math.max(0, frames.findIndex(frame => frame.dataset.frame === requested));
+    const show = () => frames.forEach((frame, frameIndex) => frame.classList.toggle('active', frameIndex === index));
+    document.querySelector('#previous').addEventListener('click', () => { index = (index - 1 + frames.length) % frames.length; show(); });
+    document.querySelector('#next').addEventListener('click', () => { index = (index + 1) % frames.length; show(); });
+    addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') document.querySelector('#previous').click();
+      if (event.key === 'ArrowRight') document.querySelector('#next').click();
+    });
+    show();
+  </script>
+</body>
+</html>

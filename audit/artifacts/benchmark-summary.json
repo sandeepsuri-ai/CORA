@@ -1,0 +1,18 @@
+{
+  "evidence_type": "simulated_demo",
+  "live_provider_calls": 0,
+  "independent_invoice": false,
+  "repeat_runs_identical": true,
+  "result_sha256": "ca49d8b37ded8172ad1811fdeca6a8575063b310a519a0dee2384e4f488cea82",
+  "evaluation_fixtures": 13,
+  "arm_items": 65,
+  "loss_cases": 8,
+  "unfavorable_cases": 10,
+  "arms": {
+    "large_original": {"passed": 8, "requests": 13, "estimated_cost_usd": 0.003598, "tokens": 944, "average_quality": 0.9226},
+    "large_compressed": {"passed": 8, "requests": 13, "estimated_cost_usd": 0.003598, "tokens": 944, "average_quality": 0.9226},
+    "cora_original": {"passed": 8, "requests": 13, "estimated_cost_usd": 0.00356905, "tokens": 1738, "average_quality": 0.918},
+    "full_cora": {"passed": 8, "requests": 13, "estimated_cost_usd": 0.00356905, "tokens": 1738, "average_quality": 0.918},
+    "cache_only": {"passed": 8, "requests": 13, "estimated_cost_usd": 0.00512665, "tokens": 2389, "average_quality": 0.918}
+  }
+}

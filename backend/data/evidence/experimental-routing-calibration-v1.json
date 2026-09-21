@@ -1,0 +1,355 @@
+{
+  "artifact_kind": "experimental_learned_routing_evidence",
+  "artifact_sha256": "2c077c9cc4f411f0560aab81169e73aeec37294fcf98a2d0a33026c5dc90e65f",
+  "calibration_table": [
+    {
+      "key": "ad_quality|medium|cora",
+      "probability": 0.666667,
+      "risk_level": "medium",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "ad_quality",
+      "total": 1
+    },
+    {
+      "key": "ad_quality|medium|large_only",
+      "probability": 0.666667,
+      "risk_level": "medium",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "ad_quality",
+      "total": 1
+    },
+    {
+      "key": "complex_reasoning|high|cora",
+      "probability": 0.666667,
+      "risk_level": "high",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "complex_reasoning",
+      "total": 1
+    },
+    {
+      "key": "complex_reasoning|high|large_only",
+      "probability": 0.666667,
+      "risk_level": "high",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "complex_reasoning",
+      "total": 1
+    },
+    {
+      "key": "extraction|low|cora",
+      "probability": 0.333333,
+      "risk_level": "low",
+      "strategy": "cora",
+      "successes": 0,
+      "task_type": "extraction",
+      "total": 1
+    },
+    {
+      "key": "extraction|low|large_only",
+      "probability": 0.333333,
+      "risk_level": "low",
+      "strategy": "large_only",
+      "successes": 0,
+      "task_type": "extraction",
+      "total": 1
+    },
+    {
+      "key": "grammar_classification|low|cora",
+      "probability": 0.666667,
+      "risk_level": "low",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "grammar_classification",
+      "total": 1
+    },
+    {
+      "key": "grammar_classification|low|large_only",
+      "probability": 0.666667,
+      "risk_level": "low",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "grammar_classification",
+      "total": 1
+    },
+    {
+      "key": "policy_ad_review|high|cora",
+      "probability": 0.333333,
+      "risk_level": "high",
+      "strategy": "cora",
+      "successes": 0,
+      "task_type": "policy_ad_review",
+      "total": 1
+    },
+    {
+      "key": "policy_ad_review|high|large_only",
+      "probability": 0.333333,
+      "risk_level": "high",
+      "strategy": "large_only",
+      "successes": 0,
+      "task_type": "policy_ad_review",
+      "total": 1
+    },
+    {
+      "key": "rewriting|low|cora",
+      "probability": 0.666667,
+      "risk_level": "low",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "rewriting",
+      "total": 1
+    },
+    {
+      "key": "rewriting|low|large_only",
+      "probability": 0.666667,
+      "risk_level": "low",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "rewriting",
+      "total": 1
+    },
+    {
+      "key": "summarization|high|cora",
+      "probability": 0.666667,
+      "risk_level": "high",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "summarization",
+      "total": 1
+    },
+    {
+      "key": "summarization|high|large_only",
+      "probability": 0.666667,
+      "risk_level": "high",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "summarization",
+      "total": 1
+    },
+    {
+      "key": "summarization|low|cora",
+      "probability": 0.75,
+      "risk_level": "low",
+      "strategy": "cora",
+      "successes": 2,
+      "task_type": "summarization",
+      "total": 2
+    },
+    {
+      "key": "summarization|low|large_only",
+      "probability": 0.75,
+      "risk_level": "low",
+      "strategy": "large_only",
+      "successes": 2,
+      "task_type": "summarization",
+      "total": 2
+    },
+    {
+      "key": "summarization|medium|cora",
+      "probability": 0.666667,
+      "risk_level": "medium",
+      "strategy": "cora",
+      "successes": 1,
+      "task_type": "summarization",
+      "total": 1
+    },
+    {
+      "key": "summarization|medium|large_only",
+      "probability": 0.666667,
+      "risk_level": "medium",
+      "strategy": "large_only",
+      "successes": 1,
+      "task_type": "summarization",
+      "total": 1
+    }
+  ],
+  "dataset": {
+    "benchmark_id": "cora-context-v1",
+    "benchmark_version": "1.1.0",
+    "observation_count": 32,
+    "observations_sha256": "94526ad23b9776d15896f79556f6757b27604a61908a0065aef3017ea737b9da",
+    "outcome_evidence_type": "simulated_demo",
+    "source_sha256": {
+      "benchmark": "9c03f5bc175bd3092f7f5dbe6d1ac5cbc098b042fe5b95a530529300b97850e9",
+      "outcomes": "4b524fac9cf8ff30eb496383b2ab85df12ffeffee01b11d939cc9313bd7b5543"
+    },
+    "unique_fixture_count": 16
+  },
+  "deployment": {
+    "canary_assignment": "sha256_salted_basis_points",
+    "default_canary_allocation_percent": 0,
+    "default_fallback_strategy": "cora",
+    "experimental": true,
+    "kill_switch": {
+      "fallback_strategy": "cora",
+      "operator_controlled": true,
+      "overrides_suggestions": true
+    },
+    "suggested_initial_canary_allocation_percent": 5
+  },
+  "evidence_type": "simulated_demo",
+  "feature_schema": {
+    "candidate_strategy": {
+      "type": "categorical",
+      "values": [
+        "cora",
+        "large_only"
+      ]
+    },
+    "risk_level": {
+      "required": true,
+      "type": "categorical"
+    },
+    "task_type": {
+      "required": true,
+      "type": "categorical"
+    }
+  },
+  "generated_at": "2026-09-18T00:00:00Z",
+  "limitations": [
+    "Experimental offline calibration table; it is not a trained production router.",
+    "All outcomes are deterministic mock results labeled simulated demo data.",
+    "The corpus has 16 fixtures and does not estimate live-provider behavior.",
+    "Paired route outcomes are derived only from original-context benchmark arms.",
+    "Sparse feature groups fall back to strategy-level Laplace-smoothed priors.",
+    "Holdout results are descriptive and too small for production promotion.",
+    "VS Code Copilot host-model usage is excluded from all cost evidence."
+  ],
+  "method": {
+    "external_ml_dependency": false,
+    "smoothing": "laplace_alpha_1_beta_1",
+    "type": "empirical_calibration_table"
+  },
+  "metrics": {
+    "holdout": {
+      "baseline_comparison": {
+        "baseline_strategy": "large_only",
+        "delta": {
+          "ece": 0.0,
+          "mean_estimated_cost_usd": -0.0002314,
+          "success_rate": 0.0
+        },
+        "deterministic_baseline": {
+          "ece": 0.083333,
+          "fixture_count": 3,
+          "mean_estimated_cost_usd": 0.000358,
+          "success_rate": 0.666667
+        },
+        "learned_policy": {
+          "ece": 0.083333,
+          "fixture_count": 3,
+          "mean_estimated_cost_usd": 0.0001266,
+          "selected_strategy_counts": {
+            "cora": 3
+          },
+          "success_rate": 0.666667
+        }
+      },
+      "candidate_calibration": {
+        "brier_score": 0.229167,
+        "ece": 0.083333,
+        "observation_count": 6,
+        "success_rate": 0.666667
+      }
+    },
+    "validation": {
+      "baseline_comparison": {
+        "baseline_strategy": "large_only",
+        "delta": {
+          "ece": 0.0,
+          "mean_estimated_cost_usd": -0.0008004,
+          "success_rate": 0.0
+        },
+        "deterministic_baseline": {
+          "ece": 0.277778,
+          "fixture_count": 3,
+          "mean_estimated_cost_usd": 0.000978,
+          "success_rate": 1.0
+        },
+        "learned_policy": {
+          "ece": 0.277778,
+          "fixture_count": 3,
+          "mean_estimated_cost_usd": 0.0001776,
+          "selected_strategy_counts": {
+            "cora": 3
+          },
+          "success_rate": 1.0
+        }
+      },
+      "candidate_calibration": {
+        "brier_score": 0.078704,
+        "ece": 0.277778,
+        "observation_count": 6,
+        "success_rate": 1.0
+      }
+    }
+  },
+  "model_version": "experimental-routing-calibration-v1",
+  "production_router": false,
+  "reproduction_command": "cd backend && python -m scripts.generate_routing_policy_evidence --check",
+  "split_protocol": {
+    "assignment": "sha256_seeded_fixture_rank",
+    "seed": "cora-wave2-routing-20260918",
+    "target_proportions": {
+      "holdout": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    }
+  },
+  "splits": {
+    "holdout": {
+      "fixture_count": 3,
+      "fixture_ids": [
+        "ctx-eval-citation-1",
+        "ctx-eval-logs-1",
+        "ctx-eval-minified-1"
+      ],
+      "observation_count": 6,
+      "sha256": "791dd12984c1bfcf9d93c5bfe4fb0a27f2f0158026c3374796a2a78a21840b8b"
+    },
+    "train": {
+      "fixture_count": 10,
+      "fixture_ids": [
+        "ctx-eval-ad-quality-1",
+        "ctx-eval-contradiction-1",
+        "ctx-eval-dense-1",
+        "ctx-eval-grammar-1",
+        "ctx-eval-history-1",
+        "ctx-eval-numeric-1",
+        "ctx-eval-policy-1",
+        "ctx-eval-rag-1",
+        "ctx-eval-rare-error-1",
+        "ctx-eval-truncation-1"
+      ],
+      "observation_count": 20,
+      "sha256": "dd855487d26b625af2cc204819037a571e93e377186860155754ef68093c16a7"
+    },
+    "validation": {
+      "fixture_count": 3,
+      "fixture_ids": [
+        "ctx-eval-code-search-1",
+        "ctx-eval-code-security-1",
+        "ctx-eval-json-1"
+      ],
+      "observation_count": 6,
+      "sha256": "be14909071cc414feff7e23743b702a024c372618846f9340106ea2824d02be1"
+    }
+  },
+  "status": "experimental",
+  "strategy_priors": {
+    "cora": {
+      "mean_estimated_cost_usd": 0.00025512,
+      "probability": 0.75,
+      "successes": 8,
+      "total": 10
+    },
+    "large_only": {
+      "mean_estimated_cost_usd": 0.0003456,
+      "probability": 0.75,
+      "successes": 8,
+      "total": 10
+    }
+  }
+}

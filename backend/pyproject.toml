@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cora-backend"
+version = "0.1.0"
+description = "Cost-Optimized Routing Agent backend"
+license = "Apache-2.0"
+authors = [{ name = "Sandeep Suri" }]
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.14,<2",
+    "cryptography>=50,<51",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "jsonschema>=4.26,<5",
+    "mcp>=2.2,<3",
+    "pillow>=11,<13",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.7,<3",
+    "PyJWT>=2.13,<3",
+    "sqlalchemy>=2.0,<3",
+    "tiktoken>=0.12,<1",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-cov>=6,<7",
+]
+
+[project.scripts]
+cora = "app.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sandeepsuri-ai/CORA"
+Issues = "https://github.com/sandeepsuri-ai/CORA/issues"
+Source = "https://github.com/sandeepsuri-ai/CORA"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["app*", "scripts*"]
+
+[tool.coverage.run]
+source = ["app"]

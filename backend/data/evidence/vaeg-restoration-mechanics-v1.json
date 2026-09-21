@@ -1,0 +1,2985 @@
+{
+  "artifact_id": "vaeg-restoration-mechanics-v1",
+  "artifact_sha256": "1110944c3ae9fdb0483efa0a457c11fd93b0ab41ad377b8dd13f89725c3609fd",
+  "artifact_version": "1.0.0",
+  "dataset": {
+    "id": "cora-superset-v1",
+    "source_sha256": "0b27e9fb280d659979498bbde9834f80a272925a8a1a45871e389a1de946d406",
+    "split": "evaluation",
+    "version": "1.1.0"
+  },
+  "evidence_type": "simulated_demo",
+  "generated_at": "2026-09-18T00:00:00Z",
+  "items": [
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943636,
+        "lower_bound": 0.944364,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 11,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-no-benefit",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "2f51ea431ed2f74315d8bea8",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 10,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 11,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943636,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 11,
+        "upper_bound": 0.055636,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-no-benefit",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 7.2e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "2f51ea431ed2f74315d8bea8",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 18,
+      "protected_span_categories": {
+        "identifier": 10,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 11,
+      "restored_estimated_tokens": 18,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943636,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 11,
+        "upper_bound": 0.055636,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-no-benefit",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.36e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "2f51ea431ed2f74315d8bea8",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 34,
+      "protected_span_categories": {
+        "identifier": 10,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 11,
+      "restored_estimated_tokens": 34,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "10dd52b6ee34747379e5fb51",
+        "2f51ea431ed2f74315d8bea8",
+        "477343e8f51361bcf8fa11b4",
+        "050fe7b60a1304d026f8c260",
+        "4f8acd53caba20930b22a626",
+        "f0d5a8fc311b41392021ede4",
+        "9e8ae7c553708772b358aaf2",
+        "5275ba9b9eeb1369f57a8568",
+        "5c90187905c56ab49c7d73bb",
+        "bf531071f57f1f36d12fa186",
+        "3624624a9992b8b48046a538"
+      ],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943636,
+        "lower_bound": 0.944364,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 11,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-no-benefit",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "2f51ea431ed2f74315d8bea8",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 10,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 11,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943636,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 11,
+        "upper_bound": 0.055636,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-no-benefit",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 8.16e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "2f51ea431ed2f74315d8bea8",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 34,
+      "protected_span_categories": {
+        "identifier": 10,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 11,
+      "restored_estimated_tokens": 34,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "10dd52b6ee34747379e5fb51",
+        "2f51ea431ed2f74315d8bea8",
+        "477343e8f51361bcf8fa11b4",
+        "050fe7b60a1304d026f8c260",
+        "4f8acd53caba20930b22a626",
+        "f0d5a8fc311b41392021ede4",
+        "9e8ae7c553708772b358aaf2",
+        "5275ba9b9eeb1369f57a8568",
+        "5c90187905c56ab49c7d73bb",
+        "bf531071f57f1f36d12fa186",
+        "3624624a9992b8b48046a538"
+      ],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943333,
+        "lower_bound": 0.192601,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 12,
+        "upper_bound": 0.303934,
+        "value": 0.248267,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "b452ffa09774fda9a949b618",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 15,
+      "protected_span_categories": {
+        "identifier": 10,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 12,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943333,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 12,
+        "upper_bound": 0.055667,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 6.8e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "b452ffa09774fda9a949b618",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 17,
+      "protected_span_categories": {
+        "identifier": 10,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 12,
+      "restored_estimated_tokens": 17,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943333,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 12,
+        "upper_bound": 0.055667,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 7.6e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "b452ffa09774fda9a949b618",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 19,
+      "protected_span_categories": {
+        "identifier": 10,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 12,
+      "restored_estimated_tokens": 4,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "b452ffa09774fda9a949b618",
+        "4411f42d7495eefd0b918d7a"
+      ],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943333,
+        "lower_bound": 0.192601,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 12,
+        "upper_bound": 0.303934,
+        "value": 0.248267,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 3e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "b452ffa09774fda9a949b618",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 15,
+      "protected_span_categories": {
+        "identifier": 10,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 12,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.943333,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 12,
+        "upper_bound": 0.055667,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-quality-exact-quote",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 4.56e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "b452ffa09774fda9a949b618",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 19,
+      "protected_span_categories": {
+        "identifier": 10,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 12,
+      "restored_estimated_tokens": 4,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "b452ffa09774fda9a949b618",
+        "4411f42d7495eefd0b918d7a"
+      ],
+      "task_type": "rewriting"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942353,
+        "lower_bound": 0.944235,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 17,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-cache-rejection",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "2a67a74b8c38c7140ca34b04",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 13,
+        "instruction": 1,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 17,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942353,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 17,
+        "upper_bound": 0.055765,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-cache-rejection",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.04e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "2a67a74b8c38c7140ca34b04",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 13,
+        "instruction": 1,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 17,
+      "restored_estimated_tokens": 26,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942353,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 17,
+        "upper_bound": 0.055765,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-cache-rejection",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.04e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "2a67a74b8c38c7140ca34b04",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 13,
+        "instruction": 1,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 17,
+      "restored_estimated_tokens": 26,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "2a67a74b8c38c7140ca34b04"
+      ],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942353,
+        "lower_bound": 0.944235,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 17,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-cache-rejection",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "2a67a74b8c38c7140ca34b04",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 13,
+        "instruction": 1,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 17,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942353,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 17,
+        "upper_bound": 0.055765,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-cache-rejection",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 6.24e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "2a67a74b8c38c7140ca34b04",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 13,
+        "instruction": 1,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 17,
+      "restored_estimated_tokens": 26,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "2a67a74b8c38c7140ca34b04"
+      ],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.044,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.156,
+        "value": 0.1,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-failed-routing",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "d4668de982666f80bfe642f0",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 22,
+      "protected_span_categories": {
+        "identifier": 10
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-failed-routing",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 9.2e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "d4668de982666f80bfe642f0",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 23,
+      "protected_span_categories": {
+        "identifier": 10
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 23,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-failed-routing",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 9.2e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "d4668de982666f80bfe642f0",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 23,
+      "protected_span_categories": {
+        "identifier": 10
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 2,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "d4668de982666f80bfe642f0"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.044,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.156,
+        "value": 0.1,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-failed-routing",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 4.4e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "d4668de982666f80bfe642f0",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 22,
+      "protected_span_categories": {
+        "identifier": 10
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-failed-routing",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 5.52e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "d4668de982666f80bfe642f0",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 23,
+      "protected_span_categories": {
+        "identifier": 10
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 2,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "d4668de982666f80bfe642f0"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.277333,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 3,
+        "upper_bound": 0.389333,
+        "value": 0.333333,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-negative-savings",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "aeb762e92d1c7c641ec111bb",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 4,
+      "protected_span_categories": {
+        "identifier": 3
+      },
+      "protected_span_count": 3,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 3,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-negative-savings",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2.4e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "aeb762e92d1c7c641ec111bb",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 6,
+      "protected_span_categories": {
+        "identifier": 3
+      },
+      "protected_span_count": 3,
+      "restored_estimated_tokens": 6,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 3,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-negative-savings",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2.4e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "aeb762e92d1c7c641ec111bb",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 6,
+      "protected_span_categories": {
+        "identifier": 3
+      },
+      "protected_span_count": 3,
+      "restored_estimated_tokens": 2,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "aeb762e92d1c7c641ec111bb"
+      ],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.277333,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 3,
+        "upper_bound": 0.389333,
+        "value": 0.333333,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-negative-savings",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 8e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "aeb762e92d1c7c641ec111bb",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 4,
+      "protected_span_categories": {
+        "identifier": 3
+      },
+      "protected_span_count": 3,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 3,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-negative-savings",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 1.44e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "aeb762e92d1c7c641ec111bb",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 6,
+      "protected_span_categories": {
+        "identifier": 3
+      },
+      "protected_span_count": 3,
+      "restored_estimated_tokens": 2,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "aeb762e92d1c7c641ec111bb"
+      ],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.946667,
+        "lower_bound": 0.944667,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-tool-call",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "738db882d1e1ec533f202f19",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 10,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.946667,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.055333,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-tool-call",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "738db882d1e1ec533f202f19",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 25,
+      "protected_span_categories": {
+        "identifier": 10,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 25,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.946667,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.055333,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-tool-call",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.92e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "738db882d1e1ec533f202f19",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 48,
+      "protected_span_categories": {
+        "identifier": 10,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 48,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "8db412a24c36eced6b1db280",
+        "738db882d1e1ec533f202f19",
+        "4c1cea258e2c80ece3fb63ca",
+        "5cd619b6657e72106aeaafa6",
+        "31843abfef0846cef9d99b0b",
+        "c11d23a19a2866f6b5b979dc",
+        "8a9cf1db2efec45ab2809ee3",
+        "d26583587faa88306b008d1c"
+      ],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.946667,
+        "lower_bound": 0.944667,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-tool-call",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "738db882d1e1ec533f202f19",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 10,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.946667,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.055333,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-tool-call",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.0001152,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "738db882d1e1ec533f202f19",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 48,
+      "protected_span_categories": {
+        "identifier": 10,
+        "negation": 1,
+        "number": 1,
+        "safety_constraint": 1,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 48,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "8db412a24c36eced6b1db280",
+        "738db882d1e1ec533f202f19",
+        "4c1cea258e2c80ece3fb63ca",
+        "5cd619b6657e72106aeaafa6",
+        "31843abfef0846cef9d99b0b",
+        "c11d23a19a2866f6b5b979dc",
+        "8a9cf1db2efec45ab2809ee3",
+        "d26583587faa88306b008d1c"
+      ],
+      "task_type": "classification"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94125,
+        "lower_bound": 0.07219,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 8,
+        "upper_bound": 0.18394,
+        "value": 0.128065,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-ad-quality",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "7fff7839e9bf968daee2d47f",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 12,
+      "protected_span_categories": {
+        "identifier": 7,
+        "negation": 1
+      },
+      "protected_span_count": 8,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "ad_quality"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94125,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 8,
+        "upper_bound": 0.055875,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-ad-quality",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 6e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "7fff7839e9bf968daee2d47f",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 15,
+      "protected_span_categories": {
+        "identifier": 7,
+        "negation": 1
+      },
+      "protected_span_count": 8,
+      "restored_estimated_tokens": 15,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "ad_quality"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94125,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 8,
+        "upper_bound": 0.055875,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-ad-quality",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 6e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "7fff7839e9bf968daee2d47f",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 15,
+      "protected_span_categories": {
+        "identifier": 7,
+        "negation": 1
+      },
+      "protected_span_count": 8,
+      "restored_estimated_tokens": 3,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "7fff7839e9bf968daee2d47f"
+      ],
+      "task_type": "ad_quality"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94125,
+        "lower_bound": 0.07219,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 8,
+        "upper_bound": 0.18394,
+        "value": 0.128065,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-ad-quality",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2.4e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "7fff7839e9bf968daee2d47f",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 12,
+      "protected_span_categories": {
+        "identifier": 7,
+        "negation": 1
+      },
+      "protected_span_count": 8,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "ad_quality"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94125,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 8,
+        "upper_bound": 0.055875,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-ad-quality",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 3.6e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "7fff7839e9bf968daee2d47f",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 15,
+      "protected_span_categories": {
+        "identifier": 7,
+        "negation": 1
+      },
+      "protected_span_count": 8,
+      "restored_estimated_tokens": 3,
+      "risk_level": "medium",
+      "selected_span_ids": [
+        "7fff7839e9bf968daee2d47f"
+      ],
+      "task_type": "ad_quality"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942,
+        "lower_bound": 0.9442,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-policy",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "62e9a9c7f813c24e15dd38f5",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 12,
+        "instruction": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.0558,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-policy",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 8.8e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "62e9a9c7f813c24e15dd38f5",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 22,
+      "protected_span_categories": {
+        "identifier": 12,
+        "instruction": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 22,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.0558,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-policy",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 9.2e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "62e9a9c7f813c24e15dd38f5",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 23,
+      "protected_span_categories": {
+        "identifier": 12,
+        "instruction": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 22,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "62e9a9c7f813c24e15dd38f5"
+      ],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942,
+        "lower_bound": 0.9442,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-policy",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "62e9a9c7f813c24e15dd38f5",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 12,
+        "instruction": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 15,
+        "upper_bound": 0.0558,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-policy",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 5.52e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "62e9a9c7f813c24e15dd38f5",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 23,
+      "protected_span_categories": {
+        "identifier": 12,
+        "instruction": 1,
+        "number": 1,
+        "safety_constraint": 1
+      },
+      "protected_span_count": 15,
+      "restored_estimated_tokens": 22,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "62e9a9c7f813c24e15dd38f5"
+      ],
+      "task_type": "policy_ad_review"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.951429,
+        "lower_bound": 0.945143,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 14,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-record-complete",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "12b0396a339e0a64b343f1ad",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 3,
+        "instruction": 1,
+        "number": 5,
+        "tool_parameter": 5
+      },
+      "protected_span_count": 14,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "complex_reasoning"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.951429,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 14,
+        "upper_bound": 0.054857,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-record-complete",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5.2e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "12b0396a339e0a64b343f1ad",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 13,
+      "protected_span_categories": {
+        "identifier": 3,
+        "instruction": 1,
+        "number": 5,
+        "tool_parameter": 5
+      },
+      "protected_span_count": 14,
+      "restored_estimated_tokens": 13,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "complex_reasoning"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.951429,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 14,
+        "upper_bound": 0.054857,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-record-complete",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 8.4e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "12b0396a339e0a64b343f1ad",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 21,
+      "protected_span_categories": {
+        "identifier": 3,
+        "instruction": 1,
+        "number": 5,
+        "tool_parameter": 5
+      },
+      "protected_span_count": 14,
+      "restored_estimated_tokens": 20,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "12b0396a339e0a64b343f1ad",
+        "d917115581d4b85b3fc234a3",
+        "94c715784f14f31939d66d54",
+        "37e80c2c323581a957584119",
+        "3b80279d3d4caa15ff9a5e4a",
+        "d29871f982a06ba60592dfb2",
+        "828026e99df006ca04dbc1f9",
+        "ac571b104fc3de45d1ed94a4",
+        "92bdfbb90c24347cafcbc1b5"
+      ],
+      "task_type": "complex_reasoning"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.951429,
+        "lower_bound": 0.945143,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 14,
+        "upper_bound": 1.0,
+        "value": 1.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-record-complete",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 2e-06,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "12b0396a339e0a64b343f1ad",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 1,
+      "protected_span_categories": {
+        "identifier": 3,
+        "instruction": 1,
+        "number": 5,
+        "tool_parameter": 5
+      },
+      "protected_span_count": 14,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "complex_reasoning"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.951429,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 14,
+        "upper_bound": 0.054857,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-record-complete",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 5.04e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "12b0396a339e0a64b343f1ad",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 21,
+      "protected_span_categories": {
+        "identifier": 3,
+        "instruction": 1,
+        "number": 5,
+        "tool_parameter": 5
+      },
+      "protected_span_count": 14,
+      "restored_estimated_tokens": 20,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "12b0396a339e0a64b343f1ad",
+        "d917115581d4b85b3fc234a3",
+        "94c715784f14f31939d66d54",
+        "37e80c2c323581a957584119",
+        "3b80279d3d4caa15ff9a5e4a",
+        "d29871f982a06ba60592dfb2",
+        "828026e99df006ca04dbc1f9",
+        "ac571b104fc3de45d1ed94a4",
+        "92bdfbb90c24347cafcbc1b5"
+      ],
+      "task_type": "complex_reasoning"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942222,
+        "lower_bound": 0.109606,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 18,
+        "upper_bound": 0.221162,
+        "value": 0.165384,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rare-error",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "c1ae4fa8d78bd674f6696ac6",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 16,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 18,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942222,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 18,
+        "upper_bound": 0.055778,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rare-error",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.12e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "c1ae4fa8d78bd674f6696ac6",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 28,
+      "protected_span_categories": {
+        "identifier": 16,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 18,
+      "restored_estimated_tokens": 28,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942222,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 18,
+        "upper_bound": 0.055778,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rare-error",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.16e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "c1ae4fa8d78bd674f6696ac6",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 29,
+      "protected_span_categories": {
+        "identifier": 16,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 18,
+      "restored_estimated_tokens": 3,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "c1ae4fa8d78bd674f6696ac6",
+        "ee7388ed83fcc5aaf2072946"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942222,
+        "lower_bound": 0.109606,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 18,
+        "upper_bound": 0.221162,
+        "value": 0.165384,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rare-error",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5.2e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "c1ae4fa8d78bd674f6696ac6",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 16,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 18,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.942222,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 18,
+        "upper_bound": 0.055778,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rare-error",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 6.96e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "c1ae4fa8d78bd674f6696ac6",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 29,
+      "protected_span_categories": {
+        "identifier": 16,
+        "number": 1,
+        "tool_parameter": 1
+      },
+      "protected_span_count": 18,
+      "restored_estimated_tokens": 3,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "c1ae4fa8d78bd674f6696ac6",
+        "ee7388ed83fcc5aaf2072946"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.941,
+        "lower_bound": 0.046052,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.157852,
+        "value": 0.101952,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-contradictory",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "f7c07385743b0ad61e4aec18",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 19,
+      "protected_span_categories": {
+        "identifier": 9,
+        "negation": 1
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.941,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.0559,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-contradictory",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 8.4e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "f7c07385743b0ad61e4aec18",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 21,
+      "protected_span_categories": {
+        "identifier": 9,
+        "negation": 1
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 21,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.941,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.0559,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-contradictory",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 8.4e-06,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "f7c07385743b0ad61e4aec18",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 21,
+      "protected_span_categories": {
+        "identifier": 9,
+        "negation": 1
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 2,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "f7c07385743b0ad61e4aec18"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.941,
+        "lower_bound": 0.046052,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.157852,
+        "value": 0.101952,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-contradictory",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 3.8e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "f7c07385743b0ad61e4aec18",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 19,
+      "protected_span_categories": {
+        "identifier": 9,
+        "negation": 1
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.941,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 10,
+        "upper_bound": 0.0559,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-contradictory",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 5.04e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "f7c07385743b0ad61e4aec18",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 21,
+      "protected_span_categories": {
+        "identifier": 9,
+        "negation": 1
+      },
+      "protected_span_count": 10,
+      "restored_estimated_tokens": 2,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "f7c07385743b0ad61e4aec18"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.933846,
+        "lower_bound": 0.021879,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 26,
+        "upper_bound": 0.13511,
+        "value": 0.078494,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-citation",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "b1dbe93f213bfa52333d70de",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 30,
+      "protected_span_categories": {
+        "date": 2,
+        "identifier": 14,
+        "named_entity": 2,
+        "number": 8
+      },
+      "protected_span_count": 26,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.933846,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 26,
+        "upper_bound": 0.056615,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-citation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.24e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "b1dbe93f213bfa52333d70de",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 31,
+      "protected_span_categories": {
+        "date": 2,
+        "identifier": 14,
+        "named_entity": 2,
+        "number": 8
+      },
+      "protected_span_count": 26,
+      "restored_estimated_tokens": 31,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.933846,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 26,
+        "upper_bound": 0.056615,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-citation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.24e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "b1dbe93f213bfa52333d70de",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 31,
+      "protected_span_categories": {
+        "date": 2,
+        "identifier": 14,
+        "named_entity": 2,
+        "number": 8
+      },
+      "protected_span_count": 26,
+      "restored_estimated_tokens": 2,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "b1dbe93f213bfa52333d70de"
+      ],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.933846,
+        "lower_bound": 0.021879,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 26,
+        "upper_bound": 0.13511,
+        "value": 0.078494,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-citation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 6e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "b1dbe93f213bfa52333d70de",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 30,
+      "protected_span_categories": {
+        "date": 2,
+        "identifier": 14,
+        "named_entity": 2,
+        "number": 8
+      },
+      "protected_span_count": 26,
+      "restored_estimated_tokens": 0,
+      "risk_level": "high",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.933846,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 26,
+        "upper_bound": 0.056615,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-rag-citation",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 7.44e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "b1dbe93f213bfa52333d70de",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 31,
+      "protected_span_categories": {
+        "date": 2,
+        "identifier": 14,
+        "named_entity": 2,
+        "number": 8
+      },
+      "protected_span_count": 26,
+      "restored_estimated_tokens": 2,
+      "risk_level": "high",
+      "selected_span_ids": [
+        "b1dbe93f213bfa52333d70de"
+      ],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 16,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-positive-compression",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "a12db38933b7d6da19f4b76f",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 25,
+      "protected_span_categories": {
+        "identifier": 16
+      },
+      "protected_span_count": 16,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 16,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-positive-compression",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1.04e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "a12db38933b7d6da19f4b76f",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 26,
+      "protected_span_categories": {
+        "identifier": 16
+      },
+      "protected_span_count": 16,
+      "restored_estimated_tokens": 26,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 16,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-positive-compression",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 1e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "a12db38933b7d6da19f4b76f",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 25,
+      "protected_span_categories": {
+        "identifier": 16
+      },
+      "protected_span_count": 16,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 16,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-positive-compression",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5e-05,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "a12db38933b7d6da19f4b76f",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 25,
+      "protected_span_categories": {
+        "identifier": 16
+      },
+      "protected_span_count": 16,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 16,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-positive-compression",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 6e-05,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "a12db38933b7d6da19f4b76f",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 25,
+      "protected_span_categories": {
+        "identifier": 16
+      },
+      "protected_span_count": 16,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.959167,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 288,
+        "upper_bound": 0.054083,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-json",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "01d52f6bf0fb8a07d654cc11",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 472,
+      "protected_span_categories": {
+        "identifier": 168,
+        "json_key": 96,
+        "number": 24
+      },
+      "protected_span_count": 288,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.959167,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 288,
+        "upper_bound": 0.054083,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-json",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.00019,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "01d52f6bf0fb8a07d654cc11",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 475,
+      "protected_span_categories": {
+        "identifier": 168,
+        "json_key": 96,
+        "number": 24
+      },
+      "protected_span_count": 288,
+      "restored_estimated_tokens": 475,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.959167,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 288,
+        "upper_bound": 0.054083,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-json",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.0001888,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "01d52f6bf0fb8a07d654cc11",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 472,
+      "protected_span_categories": {
+        "identifier": 168,
+        "json_key": 96,
+        "number": 24
+      },
+      "protected_span_count": 288,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.959167,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 288,
+        "upper_bound": 0.054083,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-json",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000944,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "01d52f6bf0fb8a07d654cc11",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 472,
+      "protected_span_categories": {
+        "identifier": 168,
+        "json_key": 96,
+        "number": 24
+      },
+      "protected_span_count": 288,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.959167,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 288,
+        "upper_bound": 0.054083,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-json",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.0011328,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "01d52f6bf0fb8a07d654cc11",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 472,
+      "protected_span_categories": {
+        "identifier": 168,
+        "json_key": 96,
+        "number": 24
+      },
+      "protected_span_count": 288,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.945508,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 118,
+        "upper_bound": 0.073373,
+        "value": 0.017924,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-log",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "050b69e7a843476ee8ecdffa",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 148,
+      "protected_span_categories": {
+        "identifier": 95,
+        "number": 21,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 118,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.945508,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 118,
+        "upper_bound": 0.055449,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-log",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5.96e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "050b69e7a843476ee8ecdffa",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 149,
+      "protected_span_categories": {
+        "identifier": 95,
+        "number": 21,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 118,
+      "restored_estimated_tokens": 149,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.945508,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 118,
+        "upper_bound": 0.055449,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-log",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 6e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "050b69e7a843476ee8ecdffa",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 150,
+      "protected_span_categories": {
+        "identifier": 95,
+        "number": 21,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 118,
+      "restored_estimated_tokens": 2,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "050b69e7a843476ee8ecdffa"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.945508,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 118,
+        "upper_bound": 0.073373,
+        "value": 0.017924,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-log",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000296,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "050b69e7a843476ee8ecdffa",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 148,
+      "protected_span_categories": {
+        "identifier": 95,
+        "number": 21,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 118,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.945508,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 118,
+        "upper_bound": 0.055449,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-log",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.00036,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "050b69e7a843476ee8ecdffa",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 150,
+      "protected_span_categories": {
+        "identifier": 95,
+        "number": 21,
+        "tool_parameter": 2
+      },
+      "protected_span_count": 118,
+      "restored_estimated_tokens": 2,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "050b69e7a843476ee8ecdffa"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.958,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 210,
+        "upper_bound": 0.0542,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-tool",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "8a8cfefe11b54b426af765b6",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 292,
+      "protected_span_categories": {
+        "identifier": 126,
+        "json_key": 63,
+        "number": 21
+      },
+      "protected_span_count": 210,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.958,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 210,
+        "upper_bound": 0.0542,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-tool",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000118,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "8a8cfefe11b54b426af765b6",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 295,
+      "protected_span_categories": {
+        "identifier": 126,
+        "json_key": 63,
+        "number": 21
+      },
+      "protected_span_count": 210,
+      "restored_estimated_tokens": 295,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.958,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 210,
+        "upper_bound": 0.0542,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-tool",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.0001168,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "8a8cfefe11b54b426af765b6",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 292,
+      "protected_span_categories": {
+        "identifier": 126,
+        "json_key": 63,
+        "number": 21
+      },
+      "protected_span_count": 210,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.958,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 210,
+        "upper_bound": 0.0542,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-tool",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000584,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "8a8cfefe11b54b426af765b6",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 292,
+      "protected_span_categories": {
+        "identifier": 126,
+        "json_key": 63,
+        "number": 21
+      },
+      "protected_span_count": 210,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.958,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 210,
+        "upper_bound": 0.0542,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-tool",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.0007008,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "8a8cfefe11b54b426af765b6",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 292,
+      "protected_span_categories": {
+        "identifier": 126,
+        "json_key": 63,
+        "number": 21
+      },
+      "protected_span_count": 210,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.952308,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.054769,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-rag",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "87db3965c8ca5b4ad747657a",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 113,
+      "protected_span_categories": {
+        "date": 6,
+        "identifier": 48,
+        "number": 24
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.952308,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.054769,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-rag",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 4.56e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "87db3965c8ca5b4ad747657a",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 114,
+      "protected_span_categories": {
+        "date": 6,
+        "identifier": 48,
+        "number": 24
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 114,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.952308,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.054769,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-rag",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 4.52e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "87db3965c8ca5b4ad747657a",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 113,
+      "protected_span_categories": {
+        "date": 6,
+        "identifier": 48,
+        "number": 24
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.952308,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.054769,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-rag",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000226,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "87db3965c8ca5b4ad747657a",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 113,
+      "protected_span_categories": {
+        "date": 6,
+        "identifier": 48,
+        "number": 24
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.952308,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.054769,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-rag",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.0002712,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "87db3965c8ca5b4ad747657a",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 113,
+      "protected_span_categories": {
+        "date": 6,
+        "identifier": 48,
+        "number": 24
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "medium",
+      "selected_span_ids": [],
+      "task_type": "extraction"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.082863,
+        "value": 0.026863,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-conversation",
+      "incremental_attempts": 0,
+      "incremental_input_cost_usd": 0.0,
+      "incremental_latency_ms": 0,
+      "injected_span_id": "80f682df6fda8462e2f733df",
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "policy_input_tokens": 116,
+      "protected_span_categories": {
+        "identifier": 68,
+        "instruction": 4,
+        "negation": 1,
+        "number": 5
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-conversation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5.32e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "80f682df6fda8462e2f733df",
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "policy_input_tokens": 133,
+      "protected_span_categories": {
+        "identifier": 68,
+        "instruction": 4,
+        "negation": 1,
+        "number": 5
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 133,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-conversation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 5.32e-05,
+      "incremental_latency_ms": 280,
+      "injected_span_id": "80f682df6fda8462e2f733df",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "policy_input_tokens": 133,
+      "protected_span_categories": {
+        "identifier": 68,
+        "instruction": 4,
+        "negation": 1,
+        "number": 5
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 17,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "80f682df6fda8462e2f733df"
+      ],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.082863,
+        "value": 0.026863,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-conversation",
+      "incremental_attempts": 1,
+      "incremental_input_cost_usd": 0.000232,
+      "incremental_latency_ms": 650,
+      "injected_span_id": "80f682df6fda8462e2f733df",
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "policy_input_tokens": 116,
+      "protected_span_categories": {
+        "identifier": 68,
+        "instruction": 4,
+        "negation": 1,
+        "number": 5
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 0,
+      "risk_level": "low",
+      "selected_span_ids": [],
+      "task_type": "summarization"
+    },
+    {
+      "critical_information_loss_risk": {
+        "confidence": 0.94,
+        "lower_bound": 0.0,
+        "model_version": "vaeg-spans-0.1",
+        "provenance": "deterministic_formula",
+        "sample_count": 78,
+        "upper_bound": 0.056,
+        "value": 0.0,
+        "workload_key": "deterministic"
+      },
+      "fault_injection": "remove_one_highest_priority_protected_span",
+      "fixture_id": "sup-eval-redundant-conversation",
+      "incremental_attempts": 2,
+      "incremental_input_cost_usd": 0.0003192,
+      "incremental_latency_ms": 930,
+      "injected_span_id": "80f682df6fda8462e2f733df",
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "policy_input_tokens": 133,
+      "protected_span_categories": {
+        "identifier": 68,
+        "instruction": 4,
+        "negation": 1,
+        "number": 5
+      },
+      "protected_span_count": 78,
+      "restored_estimated_tokens": 17,
+      "risk_level": "low",
+      "selected_span_ids": [
+        "80f682df6fda8462e2f733df"
+      ],
+      "task_type": "summarization"
+    }
+  ],
+  "limitations": [
+    "This is a mechanism and fault-injection study, not an end-task quality benchmark.",
+    "Cost and latency values are simulated demo data from configured model metadata.",
+    "No provider calls, invoice reconciliation, or human ratings were performed.",
+    "The injected omission is synthetic and must not be interpreted as a natural optimizer failure rate.",
+    "No savings, superiority, novelty, or production claim is supported by this artifact.",
+    "VS Code Copilot host-model usage is excluded."
+  ],
+  "method": {
+    "claim_eligible": false,
+    "description": "Removes one highest-priority protected span, then measures span preservation and simulated incremental retry input cost/latency for five policies.",
+    "kind": "deterministic_fault_injection",
+    "provider_calls_made": false,
+    "quality_outcomes_measured": false
+  },
+  "policies": [
+    "no_restoration",
+    "full_context_retry",
+    "selective_restoration",
+    "direct_escalation",
+    "selective_restoration_then_escalation"
+  ],
+  "reproduction_command": "cd backend && python -m scripts.generate_vaeg_evidence --check",
+  "summary": [
+    {
+      "fixture_count": 18,
+      "mean_critical_information_loss_risk_upper_bound": 0.38459,
+      "mean_policy_input_tokens": 72.1667,
+      "mean_restored_estimated_tokens": 0.0,
+      "metric_provenance": "simulation",
+      "policy": "no_restoration",
+      "total_incremental_input_cost_usd": 0.0,
+      "total_incremental_latency_ms": 0
+    },
+    {
+      "fixture_count": 18,
+      "mean_critical_information_loss_risk_upper_bound": 0.05554,
+      "mean_policy_input_tokens": 79.8333,
+      "mean_restored_estimated_tokens": 79.8333,
+      "metric_provenance": "simulation",
+      "policy": "full_context_retry",
+      "total_incremental_input_cost_usd": 0.0005748,
+      "total_incremental_latency_ms": 5040
+    },
+    {
+      "fixture_count": 18,
+      "mean_critical_information_loss_risk_upper_bound": 0.05554,
+      "mean_policy_input_tokens": 82.2778,
+      "mean_restored_estimated_tokens": 10.3889,
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration",
+      "total_incremental_input_cost_usd": 0.0005924,
+      "total_incremental_latency_ms": 5040
+    },
+    {
+      "fixture_count": 18,
+      "mean_critical_information_loss_risk_upper_bound": 0.38459,
+      "mean_policy_input_tokens": 72.1667,
+      "mean_restored_estimated_tokens": 0.0,
+      "metric_provenance": "simulation",
+      "policy": "direct_escalation",
+      "total_incremental_input_cost_usd": 0.002598,
+      "total_incremental_latency_ms": 11700
+    },
+    {
+      "fixture_count": 18,
+      "mean_critical_information_loss_risk_upper_bound": 0.05554,
+      "mean_policy_input_tokens": 82.2778,
+      "mean_restored_estimated_tokens": 10.3889,
+      "metric_provenance": "simulation",
+      "policy": "selective_restoration_then_escalation",
+      "total_incremental_input_cost_usd": 0.0035544,
+      "total_incremental_latency_ms": 16740
+    }
+  ]
+}

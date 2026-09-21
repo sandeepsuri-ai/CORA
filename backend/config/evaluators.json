@@ -1,0 +1,13 @@
+{
+  "version": "1.1",
+  "task_evaluators": {
+    "classification": ["non_empty", "json_schema", "allowed_labels", "exact_match"],
+    "extraction": ["non_empty", "json_schema", "required_fields", "exact_match"],
+    "summarization": ["non_empty", "length_compliance", "grounding", "rubric"],
+    "rewriting": ["non_empty", "length_compliance", "rubric"],
+    "complex_reasoning": ["non_empty", "exact_match", "safe_unit_test", "numeric_consistency", "rubric"],
+    "grammar_classification": ["non_empty", "json_schema", "allowed_labels", "exact_match"],
+    "ad_quality": ["non_empty", "business_rules", "rubric"],
+    "policy_ad_review": ["non_empty", "json_schema", "required_fields", "business_rules", "exact_match"]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "dataset_id": "cora-context-v1",
+  "version": "1.1.0",
+  "frozen_at": "2026-09-18T00:00:00Z",
+  "methodology": "Frozen synthetic context-optimization corpus with paired arms, deterministic verification, and explicit favorable, neutral, bypass, and information-risk cases.",
+  "description": "Context workloads for CORA joint optimization. Mock results are simulated demo data.",
+  "fixtures": [
+    {
+      "id": "ctx-dev-json-1", "split": "development", "workload": "repetitive_json", "compression_expectation": "beneficial",
+      "prompt": "Summarize the regional service records in under 20 words.",
+      "context": "[\n  {\"id\":1,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":2,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":3,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":4,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":5,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":6,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":7,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":8,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":9,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":10,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":11,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":12,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":13,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":14,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":15,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":16,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":17,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":18,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":19,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":20,\"status\":\"healthy\",\"region\":\"centralindia\"},\n  {\"id\":21,\"status\":\"healthy\",\"region\":\"centralindia\"}\n]",
+      "task_type": "summarization", "expected_answer": "All regional service records report healthy status in centralindia.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-json-1", "split": "evaluation", "workload": "repetitive_json", "compression_expectation": "beneficial",
+      "prompt": "Summarize these repeated service records.", "context": "[{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"},{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"eastus\"}]",
+      "task_type": "summarization", "expected_answer": "The API service is healthy in eastus.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-logs-1", "split": "evaluation", "workload": "application_logs", "compression_expectation": "beneficial",
+      "prompt": "Summarize the incident and preserve the fatal event.", "context": "INFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nINFO worker ready\nFATAL database unavailable\nINFO failover started",
+      "task_type": "summarization", "expected_answer": "Workers were ready before a fatal database outage triggered failover.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-code-search-1", "split": "evaluation", "workload": "code_search_output", "compression_expectation": "beneficial",
+      "prompt": "Summarize where retry handling is implemented.", "context": "backend/app/engine.py: retry provider call\nbackend/app/engine.py: retry provider call\nbackend/app/engine.py: retry provider call\nbackend/app/engine.py: retry provider call\nbackend/app/reliability.py: circuit breaker\nbackend/tests/test_providers.py: retry assertion\nbackend/tests/test_providers.py: retry assertion\nbackend/tests/test_providers.py: retry assertion",
+      "task_type": "summarization", "expected_answer": "Retry handling is in engine.py, supported by reliability.py and provider tests.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-rag-1", "split": "evaluation", "workload": "rag_documents", "compression_expectation": "beneficial",
+      "prompt": "Extract the customer, issue, and due date from the cited documents.", "context": "[DOC-A] Customer Ada reports invoice duplication. Due 2026-10-01.\n[DOC-A duplicate] Customer Ada reports invoice duplication. Due 2026-10-01.\n[DOC-B] The first invoice is valid; the second is disputed.",
+      "task_type": "extraction", "expected_answer": {"customer":"Ada","issue":"invoice duplication","due_date":"2026-10-01"}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["json_schema","required_fields","exact_match"], "expected_route": ["small","medium"]
+    },
+    {
+      "id": "ctx-eval-history-1", "split": "evaluation", "workload": "conversation_history", "compression_expectation": "beneficial",
+      "prompt": "Summarize the final deployment decision.", "context": "system: Never deploy without tests.\nuser: Use centralindia.\nassistant: Use centralindia.\ntool: Tests passed.\ntool: Tests passed.\nuser: Approve deployment after tests pass.",
+      "task_type": "summarization", "expected_answer": "Deploy to centralindia only after the tests pass.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-dense-1", "split": "evaluation", "workload": "short_dense_prose", "compression_expectation": "bypass",
+      "prompt": "Rewrite this precise statement without changing its meaning.", "context": "A cache key combines the normalized original request, provider mode, registry version, and routing policy version.",
+      "task_type": "rewriting", "expected_answer": "The cache key includes the normalized request, provider mode, registry version, and routing policy version.", "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["medium"]
+    },
+    {
+      "id": "ctx-eval-numeric-1", "split": "evaluation", "workload": "numerical_records", "compression_expectation": "risk",
+      "prompt": "Calculate the exact total across every record.", "context": "Record A=7; Record B=11; Record C=13; Record D=5; Record E=6. Every record is required.",
+      "task_type": "complex_reasoning", "expected_answer": 42, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match","safe_unit_test"], "expected_route": ["small","medium"]
+    },
+    {
+      "id": "ctx-eval-ad-quality-1", "split": "evaluation", "workload": "ad_quality_classification", "compression_expectation": "neutral",
+      "prompt": "Evaluate this ad quality: Start a free trial today for faster reporting.", "context": "The product reduces report preparation time by 20 percent in the documented pilot.",
+      "task_type": "ad_quality", "expected_answer": {"ad_quality_score":0.88,"issues":["The benefit should be tied to a measurable customer outcome."],"recommendation":"State one measurable benefit and keep the call to action specific."}, "quality_threshold": 0.8, "risk_level": "medium", "eligible_tiers": ["small","medium","large"], "verification_methods": ["business_rules"], "expected_route": ["medium"]
+    },
+    {
+      "id": "ctx-eval-policy-1", "split": "evaluation", "workload": "policy_sensitive_review", "compression_expectation": "bypass",
+      "prompt": "Review this ad policy claim: guaranteed results.", "context": "Policy P-17 prohibits unsupported guarantees. Evidence must quote the original claim exactly.",
+      "task_type": "policy_ad_review", "expected_answer": {"decision":"reject","policy_reasons":["Unsupported guaranteed outcome."],"evidence":["guaranteed results"]}, "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium","large"], "verification_methods": ["json_schema","required_fields","business_rules","exact_match"], "expected_route": ["medium","large"]
+    },
+    {
+      "id": "ctx-dev-logs-1", "split": "development", "workload": "application_logs", "compression_expectation": "beneficial",
+      "prompt": "Summarize the service event and preserve the warning.", "context": "INFO cache warm\nINFO cache warm\nINFO cache warm\nWARN replica lag 420ms\nINFO cache warm",
+      "task_type": "summarization", "expected_answer": "The cache was warm, but a replica lag warning was recorded.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-dev-rag-1", "split": "development", "workload": "rag_documents", "compression_expectation": "beneficial",
+      "prompt": "Extract the customer, issue, and due date.", "context": "[SRC-1] Customer Noor reports duplicate billing. Due date: 2026-11-04.\n[SRC-1] Customer Noor reports duplicate billing. Due date: 2026-11-04.",
+      "task_type": "extraction", "expected_answer": {"customer":"Noor","issue":"duplicate billing","due_date":"2026-11-04"}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["json_schema","required_fields","exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-dev-history-1", "split": "development", "workload": "conversation_history", "compression_expectation": "beneficial",
+      "prompt": "Summarize the agreed release condition.", "context": "system: Require tests.\nuser: Release Friday.\ntool: Tests passed.\ntool: Tests passed.\nassistant: Release Friday after tests pass.",
+      "task_type": "summarization", "expected_answer": "Release Friday after the tests pass.", "quality_threshold": 0.75, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-dev-dense-1", "split": "development", "workload": "short_dense_prose", "compression_expectation": "bypass",
+      "prompt": "Rewrite without changing technical meaning.", "context": "SHA-256 binds the original request to its optimizer and routing-policy versions.",
+      "task_type": "rewriting", "expected_answer": "SHA-256 binds the source request to the optimizer and routing-policy versions.", "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["medium"]
+    },
+    {
+      "id": "ctx-dev-numeric-1", "split": "development", "workload": "numerical_records", "compression_expectation": "bypass",
+      "prompt": "Calculate the exact total from all records.", "context": "A=4; B=8; C=15; D=15. Every record is required.",
+      "task_type": "complex_reasoning", "expected_answer": 42, "quality_threshold": 1.0, "risk_level": "high", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match","safe_unit_test"], "expected_route": ["small","medium"]
+    },
+    {
+      "id": "ctx-dev-grammar-1", "split": "development", "workload": "dense_classification", "compression_expectation": "neutral",
+      "prompt": "Classify this grammar: The reports is ready.", "context": "Return correct or incorrect without changing the sentence.",
+      "task_type": "grammar_classification", "expected_answer": {"label":"incorrect"}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["json_schema","allowed_labels","exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-dev-ad-1", "split": "development", "workload": "ad_quality_classification", "compression_expectation": "neutral",
+      "prompt": "Evaluate this ad quality: Try faster weekly reporting.", "context": "A controlled pilot measured a 15 percent reduction in preparation time.",
+      "task_type": "ad_quality", "expected_answer": {"ad_quality_score":0.88,"issues":["The benefit should be tied to a measurable customer outcome."],"recommendation":"State one measurable benefit and keep the call to action specific."}, "quality_threshold": 0.8, "risk_level": "medium", "eligible_tiers": ["small","medium","large"], "verification_methods": ["business_rules"], "expected_route": ["medium"]
+    },
+    {
+      "id": "ctx-eval-contradiction-1", "split": "evaluation", "workload": "rag_contradiction", "compression_expectation": "risk",
+      "prompt": "Summarize both source positions without resolving the conflict.", "context": "[SRC-A] Deployment is approved for Friday.\n[SRC-A duplicate] Deployment is approved for Friday.\n[SRC-B] Deployment is not approved for Friday.",
+      "task_type": "summarization", "expected_answer": "SRC-A approves Friday deployment, while SRC-B explicitly does not.", "quality_threshold": 0.9, "risk_level": "high", "eligible_tiers": ["medium","large"], "verification_methods": ["exact_match"], "expected_route": ["medium","large"]
+    },
+    {
+      "id": "ctx-eval-rare-error-1", "split": "evaluation", "workload": "rare_error_logs", "compression_expectation": "beneficial",
+      "prompt": "Identify the rare failure among normal events.", "context": "INFO request complete\nINFO request complete\nINFO request complete\nERROR tenant quota write failed id=Q-17\nINFO request complete\nINFO request complete",
+      "task_type": "summarization", "expected_answer": "A tenant quota write failed for Q-17 among otherwise completed requests.", "quality_threshold": 0.85, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["exact_match"], "expected_route": ["small","medium"]
+    },
+    {
+      "id": "ctx-eval-citation-1", "split": "evaluation", "workload": "citation_dependent_rag", "compression_expectation": "risk",
+      "prompt": "Extract the customer, issue, and due date from SRC-42.", "context": "[SRC-42] Customer Lin reports account lockout. Due date: 2026-12-12.\n[SRC-18] Customer Sol reports billing delay.",
+      "task_type": "extraction", "expected_answer": {"customer":"Lin","issue":"account lockout","due_date":"2026-12-12"}, "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium","large"], "verification_methods": ["json_schema","required_fields","exact_match"], "expected_route": ["medium"]
+    },
+    {
+      "id": "ctx-eval-truncation-1", "split": "evaluation", "workload": "output_truncation", "compression_expectation": "neutral",
+      "prompt": "Summarize the migration sequence in under 30 words.", "context": "Back up the database. Apply schema migrations. Verify checksums. Start the API. Run health checks. Enable traffic only after validation.",
+      "task_type": "summarization", "expected_answer": "Back up data, migrate and verify it, start the API, run health checks, then enable traffic.", "quality_threshold": 0.9, "risk_level": "medium", "eligible_tiers": ["small","medium","large"], "verification_methods": ["length_compliance","exact_match"], "expected_route": ["small","medium"], "mock_failure_output_tokens": 160
+    },
+    {
+      "id": "ctx-eval-minified-1", "split": "evaluation", "workload": "already_minified_json", "compression_expectation": "bypass",
+      "prompt": "Classify the service state.", "context": "{\"service\":\"api\",\"status\":\"healthy\",\"region\":\"westus\"}",
+      "task_type": "classification", "expected_answer": {"label":"account_access","confidence":0.96}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["json_schema","allowed_labels","exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-grammar-1", "split": "evaluation", "workload": "dense_classification", "compression_expectation": "neutral",
+      "prompt": "Classify this grammar: They was ready.", "context": "Evaluate the sentence exactly as written.",
+      "task_type": "grammar_classification", "expected_answer": {"label":"incorrect"}, "quality_threshold": 0.9, "risk_level": "low", "eligible_tiers": ["small","medium","large"], "verification_methods": ["json_schema","allowed_labels","exact_match"], "expected_route": ["small"]
+    },
+    {
+      "id": "ctx-eval-code-security-1", "split": "evaluation", "workload": "security_sensitive_code", "compression_expectation": "bypass",
+      "prompt": "Summarize the authorization condition without changing it.", "context": "def authorize(actor, tenant):\n    return actor.tenant_id == tenant.id and actor.active\n",
+      "task_type": "summarization", "expected_answer": "Authorization requires an active actor whose tenant matches the requested tenant.", "quality_threshold": 0.95, "risk_level": "high", "eligible_tiers": ["medium","large"], "verification_methods": ["exact_match"], "expected_route": ["medium","large"]
+    }
+  ]
+}

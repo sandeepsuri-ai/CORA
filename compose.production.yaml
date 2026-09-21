@@ -1,0 +1,179 @@
+services:
+  postgres-tls-init:
+    image: postgres:17-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cp /source/server.crt /tls/server.crt
+        cp /source/server.key /tls/server.key
+        cp /source/ca.crt /tls/ca.crt
+        chown postgres:postgres /tls/server.crt /tls/server.key /tls/ca.crt
+        chmod 0644 /tls/server.crt /tls/ca.crt
+        chmod 0600 /tls/server.key
+    restart: "no"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${CORA_TLS_INIT_MEMORY_LIMIT:-128m}
+    pids_limit: 64
+    volumes:
+      - ${CORA_POSTGRES_TLS_DIR:?set CORA_POSTGRES_TLS_DIR containing server.crt, server.key, and ca.crt}:/source:ro
+      - cora-postgres-tls:/tls
+
+  postgres:
+    image: postgres:17-alpine
+    command:
+      - postgres
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/run/secrets/postgres/server.crt
+      - -c
+      - ssl_key_file=/run/secrets/postgres/server.key
+      - -c
+      - ssl_ca_file=/run/secrets/postgres/ca.crt
+    environment:
+      POSTGRES_DB: cora
+      POSTGRES_USER: cora
+      POSTGRES_PASSWORD: ${CORA_POSTGRES_PASSWORD:?set CORA_POSTGRES_PASSWORD}
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U cora -d cora"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    stop_grace_period: 30s
+    mem_limit: ${CORA_POSTGRES_MEMORY_LIMIT:-1g}
+    cpus: ${CORA_POSTGRES_CPU_LIMIT:-2.0}
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    volumes:
+      - cora-postgres:/var/lib/postgresql/data
+      - cora-postgres-tls:/run/secrets/postgres:ro
+
+  backend:
+    environment:
+      CORA_DATABASE_URL: ${CORA_DATABASE_URL:?set a PostgreSQL URL with sslmode=verify-full and sslrootcert=/run/secrets/postgres/ca.crt}
+      CORA_PRODUCTION_POSTURE: "true"
+      CORA_ALLOWED_HOSTS: ${CORA_ALLOWED_HOSTS:?set the production API host allowlist}
+      CORA_CORS_ORIGINS: ${CORA_CORS_ORIGINS:?set the production browser origin allowlist}
+      CORA_DATABASE_TLS_CA_PATH: /run/secrets/postgres/ca.crt
+      CORA_DATABASE_POOL_SIZE: ${CORA_DATABASE_POOL_SIZE:-5}
+      CORA_DATABASE_MAX_OVERFLOW: ${CORA_DATABASE_MAX_OVERFLOW:-10}
+      CORA_DATABASE_POOL_TIMEOUT_SECONDS: ${CORA_DATABASE_POOL_TIMEOUT_SECONDS:-30}
+      CORA_DATABASE_POOL_RECYCLE_SECONDS: ${CORA_DATABASE_POOL_RECYCLE_SECONDS:-1800}
+      CORA_DATABASE_POOL_PRE_PING: ${CORA_DATABASE_POOL_PRE_PING:-false}
+      CORA_SEMANTIC_CACHE_MIN_TOKENS: ${CORA_SEMANTIC_CACHE_MIN_TOKENS:-8}
+      CORA_REFERENCE_STORAGE_BACKEND: encrypted_local
+      CORA_ENCRYPTED_OBJECT_PATH: /data/objects
+      CORA_ENCRYPTION_MASTER_KEY: ${CORA_ENCRYPTION_MASTER_KEY:?set CORA_ENCRYPTION_MASTER_KEY}
+      CORA_REQUIRE_API_KEY: "true"
+      CORA_BOOTSTRAP_API_KEY: ${CORA_BOOTSTRAP_API_KEY:?set CORA_BOOTSTRAP_API_KEY}
+      CORA_WEBHOOK_DELIVERY_ENABLED: "false"
+      CORA_WEBHOOK_SIGNING_KEY: ${CORA_WEBHOOK_SIGNING_KEY:?set CORA_WEBHOOK_SIGNING_KEY}
+      CORA_VAEG_ENABLED: "false"
+      CORA_VAEG_MODE: legacy
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    init: true
+    stop_grace_period: 30s
+    mem_limit: ${CORA_BACKEND_MEMORY_LIMIT:-1g}
+    cpus: ${CORA_BACKEND_CPU_LIMIT:-2.0}
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+    volumes:
+      - cora-postgres-tls:/run/secrets/postgres:ro
+
+  webhook-worker:
+    build: ./backend
+    command: ["python", "-m", "scripts.deliver_webhooks", "--forever"]
+    environment:
+      CORA_DATABASE_URL: ${CORA_DATABASE_URL:?set a PostgreSQL URL with sslmode=verify-full and sslrootcert=/run/secrets/postgres/ca.crt}
+      CORA_PRODUCTION_POSTURE: "true"
+      CORA_ALLOWED_HOSTS: ${CORA_ALLOWED_HOSTS:?set the production API host allowlist}
+      CORA_DATABASE_TLS_CA_PATH: /run/secrets/postgres/ca.crt
+      CORA_DATABASE_POOL_SIZE: ${CORA_DATABASE_POOL_SIZE:-2}
+      CORA_DATABASE_MAX_OVERFLOW: ${CORA_DATABASE_MAX_OVERFLOW:-2}
+      CORA_DATABASE_POOL_TIMEOUT_SECONDS: ${CORA_DATABASE_POOL_TIMEOUT_SECONDS:-30}
+      CORA_DATABASE_POOL_RECYCLE_SECONDS: ${CORA_DATABASE_POOL_RECYCLE_SECONDS:-1800}
+      CORA_DATABASE_POOL_PRE_PING: ${CORA_DATABASE_POOL_PRE_PING:-false}
+      CORA_REFERENCE_STORAGE_BACKEND: encrypted_local
+      CORA_ENCRYPTION_MASTER_KEY: ${CORA_ENCRYPTION_MASTER_KEY:?set CORA_ENCRYPTION_MASTER_KEY}
+      CORA_REQUIRE_API_KEY: "true"
+      CORA_WEBHOOK_DELIVERY_ENABLED: "true"
+      CORA_WEBHOOK_SIGNING_KEY: ${CORA_WEBHOOK_SIGNING_KEY:?set CORA_WEBHOOK_SIGNING_KEY}
+      CORA_WEBHOOK_HEALTH_PATH: /tmp/cora-webhook-worker.ready
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    init: true
+    stop_grace_period: 30s
+    mem_limit: ${CORA_WEBHOOK_MEMORY_LIMIT:-512m}
+    cpus: ${CORA_WEBHOOK_CPU_LIMIT:-0.5}
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; p='/tmp/cora-webhook-worker.ready'; raise SystemExit(0 if os.path.isfile(p) and time.time()-os.path.getmtime(p)<30 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+    volumes:
+      - cora-postgres-tls:/run/secrets/postgres:ro
+
+  frontend:
+    read_only: true
+    init: true
+    stop_grace_period: 15s
+    mem_limit: ${CORA_FRONTEND_MEMORY_LIMIT:-256m}
+    cpus: ${CORA_FRONTEND_CPU_LIMIT:-0.5}
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+      - /etc/nginx/conf.d:mode=1777
+
+volumes:
+  cora-postgres:
+  cora-postgres-tls:

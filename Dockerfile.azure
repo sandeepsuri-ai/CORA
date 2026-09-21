@@ -1,0 +1,49 @@
+FROM node:24-alpine AS frontend-build
+
+WORKDIR /frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+ARG VITE_API_URL=/api/v1
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+FROM python:3.11-slim-bookworm
+
+ARG PIP_INDEX_URL=https://packagefeedproxy.microsoft.io/pypi/simple/
+ENV PIP_INDEX_URL=$PIP_INDEX_URL \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    CORA_STATIC_DIR=/app/static \
+    PORT=8000
+
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install --no-install-recommends --yes ca-certificates curl \
+    && install -d /usr/share/postgresql-common/pgdg \
+    && curl --fail --silent --show-error --location \
+        https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+        --output /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+    && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" \
+        > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update \
+    && apt-get install --no-install-recommends --yes postgresql-client-17 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY backend/pyproject.toml ./
+COPY backend/app ./app
+COPY backend/config ./config
+COPY backend/data ./data
+COPY backend/scripts ./scripts
+COPY backend/migrations ./migrations
+COPY backend/alembic.ini ./alembic.ini
+COPY --from=frontend-build /frontend/dist ./static
+RUN pip install --no-cache-dir --no-build-isolation . \
+    && groupadd --system cora \
+    && useradd --system --gid cora --home /app cora \
+    && mkdir -p /home/data/objects \
+    && chown -R cora:cora /app /home/data
+
+EXPOSE 8000
+USER cora
+CMD ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
