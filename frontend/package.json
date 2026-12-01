@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:preview": "vite build --config vite.preview.config.ts",
     "measure:bundle": "vite build",
     "lint": "oxlint",
     "test:e2e": "playwright test",
+    "test:preview": "playwright test --config playwright.preview.config.ts",
     "preview": "vite preview"
   },
   "dependencies": {
